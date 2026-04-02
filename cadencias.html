@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master CRM — Vida Educar</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0099FF;--blue-md:#4A75FF;--blue-dp:#475EC2;--yellow:#FFC536;--yellow-dk:#E5A81F;--ink:#1A1A2E;--cream:#FDFBF7;--g50:#F8F9FC;--g100:#F0F1F6;--g200:#E2E4ED;--g300:#C8CBDA;--g500:#7A7F9C;--g700:#4A4E68;--white:#FFF;--green:#2D9F6F;--gbg:#E8F7F0;--red:#D94F4F;--rbg:#FDF0F0;--orange:#E8860C;--obg:#FEF6E8;--purple:#7C5CFC;--pbg:#F3F0FF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito Sans',sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;font-size:14px}
+@media print{.no-print{display:none!important}.cover{min-height:100vh;page-break-after:always}.cadence-master{page-break-before:always;page-break-inside:avoid}body{background:#fff}@page{margin:10mm}.action-grid{grid-template-columns:1fr!important}}
+
+/* COVER */
+.cover{min-height:100vh;background:linear-gradient(160deg,var(--ink) 0%,var(--blue-dp) 40%,var(--blue) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:60px 40px;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;top:-20%;right:-15%;width:70%;height:140%;background:radial-gradient(ellipse,rgba(255,197,54,.08) 0%,transparent 65%);pointer-events:none}
+.cover-content{position:relative;z-index:2;max-width:760px}
+.cover-badge{display:inline-block;border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:8px 24px;font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:40px;color:rgba(255,255,255,.7)}
+.cover h1{font-family:'Lora',serif;font-size:52px;font-weight:600;line-height:1.1;margin-bottom:12px;letter-spacing:-2px}
+.cover h1 em{font-style:italic;font-weight:500;color:var(--yellow)}
+.cover h2{font-size:15px;font-weight:400;color:rgba(255,255,255,.55);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px}
+.cover-stats{display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
+.cover-stat-value{font-family:'Lora',serif;font-size:32px;font-weight:600;color:var(--yellow);line-height:1}
+.cover-stat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:5px}
+.cover-footer{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:10px;color:rgba(255,255,255,.2)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:var(--ink);padding:0 20px;display:flex;align-items:center;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{display:inline-block;color:rgba(255,255,255,.45);text-decoration:none;font-size:11px;font-weight:600;padding:13px 10px;border-bottom:3px solid transparent;transition:.2s}
+.nav a:hover{color:#fff;border-bottom-color:var(--yellow)}
+
+.container{max-width:1060px;margin:0 auto;padding:0 28px}
+
+/* CHAPTER */
+.chapter{padding:56px 0 32px}
+.ch-tag{font-size:11px;font-weight:700;color:var(--yellow);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.ch-title{font-family:'Lora',serif;font-size:32px;font-weight:600;color:var(--blue-dp);line-height:1.15}
+.ch-rule{width:44px;height:3px;background:var(--yellow);margin-top:14px;border-radius:2px}
+.ch-desc{margin-top:10px;font-size:14px;color:var(--g500);max-width:640px}
+
+/* ═══ CADENCE MASTER BLOCK ═══ */
+.cadence-master{margin:24px 0 40px;border-radius:20px;overflow:hidden;border:1px solid var(--g200);background:var(--white)}
+
+/* Header */
+.cm-header{padding:28px 32px 20px;border-bottom:1px solid var(--g100)}
+.cm-pipeline{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.cm-title{font-family:'Lora',serif;font-size:24px;font-weight:700;color:var(--ink)}
+.cm-desc{font-size:12px;color:var(--g500);margin-top:4px}
+
+/* Visual Timeline */
+.cm-timeline-wrap{padding:20px 24px;background:linear-gradient(180deg,var(--g50) 0%,var(--white) 100%);overflow-x:auto}
+.cm-timeline{display:flex;align-items:flex-start;position:relative;min-width:max-content;padding:0 20px}
+.cm-line{position:absolute;top:56px;left:40px;right:40px;height:3px;border-radius:2px;z-index:0}
+
+.cm-step{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;min-width:120px;flex:1;padding:0 6px}
+
+/* Ads badge on top */
+.cm-ads{display:flex;gap:4px;margin-bottom:8px;justify-content:center;min-height:22px}
+.cm-ad-tag{font-size:9px;font-weight:700;padding:3px 8px;border-radius:100px;background:var(--purple);color:#fff;letter-spacing:.5px}
+.cm-email-tag{font-size:9px;font-weight:700;padding:3px 8px;border-radius:100px;background:var(--red);color:#fff}
+
+.cm-day{background:#fff;border-radius:100px;padding:4px 14px;font-size:11px;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:10px;white-space:nowrap}
+.cm-icons{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cm-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.cm-icon.wpp{background:#25D366}.cm-icon.phone{background:var(--orange)}.cm-icon.email{background:var(--red)}
+.cm-icon.agenda{background:var(--purple)}.cm-icon.presencial{background:var(--blue-dp)}.cm-icon.form{background:var(--yellow-dk)}
+.cm-icon.auto{background:var(--ink)}.cm-icon.video{background:#FF0050}.cm-icon.gift{background:#E91E63}.cm-icon.alert{background:var(--red)}.cm-icon.ads{background:var(--purple)}
+.cm-label{margin-top:8px;font-size:10px;font-weight:600;color:var(--g700);text-align:center;max-width:110px;line-height:1.3}
+
+/* Legend */
+.cm-legend{display:flex;gap:14px;flex-wrap:wrap;padding:12px 32px;background:var(--g50);border-top:1px solid var(--g100);border-bottom:1px solid var(--g100)}
+.cm-legend-item{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:var(--g500)}
+.cm-legend-dot{width:10px;height:10px;border-radius:50%}
+
+/* Action Grid */
+.cm-actions{padding:24px 28px}
+.cm-actions-title{font-family:'Lora',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.action-card{border:1px solid var(--g100);border-radius:12px;overflow:hidden;background:var(--g50)}
+.action-card-header{padding:12px 16px;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:space-between}
+.action-card-body{padding:14px 16px;font-size:12px;line-height:1.7;color:var(--g700)}
+.action-card-body strong{color:var(--ink)}
+
+/* Script inside action */
+.mini-script{background:var(--ink);color:#fff;border-radius:8px;padding:12px 14px;margin:8px 0;font-size:11px;line-height:1.8}
+.mini-script em{color:#93c5fd;font-style:normal}
+.mini-script b{color:var(--yellow)}
+
+/* Tags */
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:9px;font-weight:700;margin:1px}
+.tag-wpp{background:#25D366;color:#fff}.tag-email{background:var(--red);color:#fff}
+.tag-ads{background:var(--purple);color:#fff}.tag-phone{background:var(--orange);color:#fff}
+.tag-auto{background:var(--ink);color:#fff}.tag-video{background:#FF0050;color:#fff}
+.tag-trigger{background:var(--blue);color:#fff}.tag-content{background:var(--green);color:#fff}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}
+th{background:var(--blue-dp);color:#fff;padding:8px 12px;text-align:left;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+th:first-child{border-radius:6px 0 0 0}th:last-child{border-radius:0 6px 0 0}
+td{padding:8px 12px;border-bottom:1px solid var(--g100)}
+tr:hover td{background:var(--g50)}
+
+.section{background:var(--white);border-radius:14px;padding:28px;margin-bottom:16px;box-shadow:0 1px 4px rgba(26,26,46,.04);border:1px solid var(--g100)}
+
+.footer{background:var(--ink);color:rgba(255,255,255,.5);text-align:center;padding:28px;font-size:11px}
+.footer strong{color:#fff}
+
+@media(max-width:768px){.cover h1{font-size:34px}.cm-step{min-width:100px}.action-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ═══ COVER ═══ -->
+<div class="cover">
+<div class="cover-content">
+<div class="cover-badge">Documento Master — Pipelines, Cadências, Scripts, Emails, Ads & Conteúdo</div>
+<h1>Master <em>CRM</em><br>Vida Educar</h1>
+<h2>Tudo em um só lugar — Do lead à fidelização</h2>
+<div class="cover-stats">
+<div><div class="cover-stat-value">4</div><div class="cover-stat-label">Pipelines</div></div>
+<div><div class="cover-stat-value">7</div><div class="cover-stat-label">Cadências</div></div>
+<div><div class="cover-stat-value">22</div><div class="cover-stat-label">Scripts</div></div>
+<div><div class="cover-stat-value">12</div><div class="cover-stat-label">Emails</div></div>
+<div><div class="cover-stat-value">8</div><div class="cover-stat-label">Ads</div></div>
+<div><div class="cover-stat-value">23</div><div class="cover-stat-label">Automações</div></div>
+</div>
+</div>
+<div class="cover-footer">Março 2026 | Mind7 — Desenvolvimento Humano nas 7 Saúdes | CRM: Kommo</div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<div class="nav no-print">
+<a href="playbook.html" style="color:var(--yellow);border-bottom-color:var(--yellow)">← Playbook</a>
+<a href="#c1">P1: Aquisição</a>
+<a href="#c2">P1: Sem Resposta</a>
+<a href="#c3">P2: Pós-Visita</a>
+<a href="#c4">P2: Onboarding</a>
+<a href="#c5">P3: Retenção</a>
+<a href="#c6">P3: Resgate</a>
+<a href="#c7">P4: Reativação</a>
+<a href="#c8">Indicação</a>
+<a href="#config">Resumo</a>
+</div>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════════════════════
+     CADÊNCIA 1 — AQUISIÇÃO
+     ══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="c1">
+<div class="ch-tag">Pipeline 1 — Aquisição</div>
+<div class="ch-title">Cadência: Lead Novo → Visita</div>
+<div class="ch-rule"></div>
+<div class="ch-desc">Do primeiro contato até a família sentada na escola. SLA total: 5 dias.</div>
+</div>
+
+<div class="cadence-master">
+<div class="cm-header">
+<div class="cm-pipeline" style="color:var(--blue)">Pipeline 1 — Aquisição</div>
+<div class="cm-title">Cadência de Aquisição Completa</div>
+<div class="cm-desc">Lead Novo → Visita Confirmada | Responsável: SDR | Meta: 40 leads → 20 visitas/mês</div>
+</div>
+
+<div class="cm-timeline-wrap">
+<div class="cm-timeline">
+<div class="cm-line" style="background:var(--blue)"></div>
+
+<div class="cm-step">
+<div class="cm-ads"><span class="cm-ad-tag">AD 1</span></div>
+<div class="cm-day">Min 0-3</div>
+<div class="cm-icons"><div class="cm-icon wpp">💬</div></div>
+<div class="cm-label">Resposta imediata<br>Script 1</div>
+</div>
+
+<div class="cm-step">
+<div class="cm-ads"></div>
+<div class="cm-day">+3h</div>
+<div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon video">▶</div></div>
+<div class="cm-label">Cutucada + Vídeo<br>Script 1B</div>
+</div>
+
+<div class="cm-step">
+<div class="cm-ads"><span class="cm-ad-tag">AD 2</span><span class="cm-email-tag">EMAIL 1</span></div>
+<div class="cm-day">Dia 1</div>
+<div class="cm-icons"><div class="cm-icon wpp">💬</div></div>
+<div class="cm-label">Qualificação SPIN<br>Script 2</div>
+</div>
+
+<div class="cm-step">
+<div class="cm-ads"><span class="cm-email-tag">EMAIL 2</span></div>
+<div class="cm-day">Dia 2-3</div>
+<div class="cm-icons"><div class="cm-icon wpp">💬</div></div>
+<div class="cm-label">Valor + Convite<br>Script 3</div>
+</div>
+
+<div class="cm-step">
+<div class="cm-ads"><span class="cm-ad-tag">AD 3</span><span class="cm-email-tag">EMAIL 3</span></div>
+<div class="cm-day">Dia 4</div>
+<div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon auto">⚙</div></div>
+<div class="cm-label">Confirmação 48h+24h<br>Script 4</div>
+</div>
+
+<div class="cm-step">
+<div class="cm-ads"></div>
+<div class="cm-day">D-Day</div>
+<div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon presencial">🏠</div></div>
+<div class="cm-label">Confirmação 2h<br>→ Pipeline 2</div>
+</div>
+
+</div>
+</div>
+
+<div class="cm-legend">
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#25D366"></div>WhatsApp</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#FF0050"></div>Vídeo</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--ink)"></div>Automação</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--blue-dp)"></div>Presencial</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--purple)"></div>Ad Remarketing</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--red)"></div>Email</div>
+</div>
+
+<!-- AÇÕES DETALHADAS -->
+<div class="cm-actions">
+<div class="cm-actions-title">📋 Plano de Ação Detalhado por Etapa</div>
+<div class="action-grid">
+
+<!-- MIN 0-3 -->
+<div class="action-card">
+<div class="action-card-header" style="background:var(--blue)">
+Min 0-3 — Resposta Imediata
+<span class="tag tag-wpp">WhatsApp</span>
+</div>
+<div class="action-card-body">
+<strong>🎯 Gatilho CRM:</strong> Novo lead entra (Instagram, WhatsApp, Site, Indicação)<br>
+<strong>⚙ Automação:</strong> Tag de origem + notificar SDR + timer 3min<br>
+<strong>📝 Script 1:</strong>
+<div class="mini-script">
+Olá, <em>[Nome]</em>! Tudo bem? 😊<br>
+Aqui é a <em>[SDR]</em>, da <b>Escola Vida Educar</b>.<br>
+Que bom que você entrou em contato! 💛<br><br>
+Vi que tem interesse em conhecer nossa proposta.<br>
+Antes de tudo, me conta: <em>você está buscando escola para qual idade?</em>
+</div>
+<strong>🎬 Vídeo para enviar:</strong> —<br>
+<strong>🧠 Gatilho mental:</strong> Rapidez + Acolhimento<br>
+<strong>📊 KPI:</strong> Tempo de resposta &lt;3min
+</div>
+</div>
+
+<!-- +3H -->
+<div class="action-card">
+<div class="action-card-header" style="background:#2D3A6E">
++3h — Cutucada + Conteúdo
+<span class="tag tag-wpp">WhatsApp</span> <span class="tag tag-video">Vídeo</span>
+</div>
+<div class="action-card-body">
+<strong>🎯 Gatilho CRM:</strong> Lead não respondeu em 3h<br>
+<strong>⚙ Automação:</strong> Alerta SDR + disparar template<br>
+<strong>📝 Script 1B:</strong>
+<div class="mini-script">
+Oi, <em>[Nome]</em>! Sei que a rotina é corrida 😊<br>
+Fique à vontade pra responder quando puder!<br>
+Enquanto isso, olha como é a rotina dos nossos pequenos:<br>
+<em>[ENVIAR VÍDEO]</em>
+</div>
+<strong>🎬 Vídeo a gravar:</strong> <span class="tag tag-video">VID-01</span> Tour rápido 15s: cajueiro → piscina → sala de aula. Crianças brincando felizes. Sem narração, só música alegre.<br>
+<strong>🧠 Gatilho mental:</strong> Curiosidade + Prova visual<br>
+<strong>📊 KPI:</strong> Taxa de resposta após vídeo
+</div>
+</div>
+
+<!-- DIA 1 -->
+<div class="action-card">
+<div class="action-card-header" style="background:var(--blue-md)">
+Dia 1 — Qualificação SPIN
+<span class="tag tag-wpp">WhatsApp</span> <span class="tag tag-ads">AD 2</span> <span class="tag tag-email">EMAIL 1</span>
+</div>
+<div class="action-card-body">
+<strong>🎯 Gatilho CRM:</strong> Lead respondeu ao Script 1/1B<br>
+<strong>⚙ Automação:</strong> Mover para "Qualificação" + disparar Email 1 (Boas-vindas) + iniciar Ad 2 (Método ESI)<br>
+<strong>📝 Script 2:</strong>
+<div class="mini-script">
+Que legal, <em>[Nome]</em>! Me conta um pouquinho:<br>
+<em>O que motivou vocês a buscar uma escola agora?</em><br><br>
+Pergunto porque cada família tem uma necessidade diferente, e quero entender a de vocês 💛
+</div>
+<strong>Perguntas de sondagem (natural, não interrogatório):</strong><br>
+• Profissão dos pais → Tag persona<br>
+• Bairro → Campo CRM<br>
+• O que valorizam → Anotar palavras-chave<br>
+• Preocupações → Mapear objeções futuras<br>
+• Já visitou outras escolas? → Campo CRM<br><br>
+<strong>📧 Email 1:</strong> "Conheça a escola que transforma vidas" — Institucional com diferenciais<br>
+<strong>📡 Ad 2:</strong> <span class="tag tag-ads">AD 2</span> Carrossel "O que é o Método ESI?" — Remarketing para leads qualificados<br>
+<strong>🧠 Gatilho mental:</strong> Escuta ativa + Personalização<br>
+<strong>📊 KPI:</strong> Taxa de qualificação (meta: 60%)
+</div>
+</div>
+
+<!-- DIA 2-3 -->
+<div class="action-card">
+<div class="action-card-header" style="background:#6366F1">
+Dia 2-3 — Construção de Valor + Convite
+<span class="tag tag-wpp">WhatsApp</span> <span class="tag tag-email">EMAIL 2</span>
+</div>
+<div class="action-card-body">
+<strong>🎯 Gatilho CRM:</strong> Campos de qualificação preenchidos + Score ≥ 60<br>
+<strong>⚙ Automação:</strong> Calcular Lead Score + Tag HOT/WARM + disparar Email 2<br>
+<strong>📝 Script 3:</strong>
+<div class="mini-script">
+<em>[Nome]</em>, pelo que me contou, acho que vocês vão se <b>encantar</b> com a Vida Educar.<br><br>
+Vocês mencionaram que valorizam <em>[REPETIR 2-3 PONTOS EXATOS]</em>, e isso é exatamente nosso DNA.<br><br>
+Temos o <b>Método ESI</b> — único em Manaus. Além disso, <em>[2 diferenciais alinhados com dores]</em>.<br><br>
+Nenhuma foto faz justiça. O ideal é virem <b>conhecer pessoalmente</b>. A visita dura ~40min, vão ver a rotina ao vivo e <em>experimentar um prato do nosso cardápio!</em> 🍽️<br><br>
+<b>Qual dia funciona melhor?</b> Se o(a) <em>[cônjuge]</em> puder vir junto, seria ótimo 💛
+</div>
+<strong>🎬 Vídeo a gravar:</strong> <span class="tag tag-video">VID-02</span> "Um dia na Vida Educar" — 60s mostrando rotina: recepção → atividade → natação → lanche → cajueiro → almoço. Com narração gentil.<br>
+<strong>📧 Email 2:</strong> "Um dia na Vida Educar" — Rotina hora a hora + tudo incluso<br>
+<strong>🧠 Gatilho mental:</strong> Espelhamento (usar palavras do lead) + Reciprocidade (degustação)<br>
+<strong>📊 KPI:</strong> Taxa de agendamento (meta: 70% dos qualificados)
+</div>
+</div>
+
+<!-- DIA 4 -->
+<div class="action-card">
+<div class="action-card-header" style="background:#7C3AED">
+Dia 4 — Confirmação de Visita
+<span class="tag tag-wpp">WhatsApp</span> <span class="tag tag-auto">3 disparos</span> <span class="tag tag-ads">AD 3</span> <span class="tag tag-email">EMAIL 3</span>
+</div>
+<div class="action-card-body">
+<strong>🎯 Gatilho CRM:</strong> Visita agendada no CRM<br>
+<strong>⚙ Automação:</strong> Criar 3 tarefas (48h, 24h, 2h) + disparar Email 3 + iniciar Ad 3 (Depoimentos)<br>
+<strong>📝 Script 4 (48h antes):</strong>
+<div class="mini-script">
+<em>[Nome]</em>, tudo bem? Confirmando sua visita! 😊<br>
+📅 <em>[Data]</em>, às <em>[horário]</em><br>
+📍 <em>[Endereço + link Maps]</em><br>
+Vocês conseguem vir? 💛
+</div>
+<strong>📝 Script 4 (24h antes):</strong>
+<div class="mini-script">
+<em>[Nome]</em>, amanhã é o grande dia! 🎉<br>
+✔ Visita dura ~40 min<br>
+✔ Pode trazer o(a) <em>[criança]</em><br>
+✔ Calçados confortáveis<br>
+✔ Venham com apetite — degustação! 🍽️
+</div>
+<strong>📝 Script 4 (2h antes):</strong>
+<div class="mini-script">
+Oi, <em>[Nome]</em>! Tudo pronto pra receber vocês! 😊 Até já! 💛
+</div>
+<strong>📧 Email 3:</strong> "Sua visita está confirmada" — O que esperar, dicas, mapa<br>
+<strong>📡 Ad 3:</strong> <span class="tag tag-ads">AD 3</span> Vídeo depoimento de pais reais — "Por que escolhemos a Vida Educar"<br>
+<strong>🎬 Vídeo a gravar:</strong> <span class="tag tag-video">VID-03</span> 3 depoimentos de pais (30-60s cada). Perguntar: "O que fez vocês escolherem?" e "O que seu filho mais gosta?"<br>
+<strong>🧠 Gatilho mental:</strong> Compromisso + Antecipação<br>
+<strong>📊 KPI:</strong> Show rate (meta: 85%)
+</div>
+</div>
+
+<!-- D-DAY -->
+<div class="action-card">
+<div class="action-card-header" style="background:var(--green)">
+D-Day — Visita Presencial → Pipeline 2
+<span class="tag" style="background:var(--blue-dp);color:#fff">Presencial</span>
+</div>
+<div class="action-card-body">
+<strong>🎯 Gatilho CRM:</strong> Lead compareceu → Mover para Pipeline 2<br>
+<strong>⚙ Automação:</strong> Mover card + notificar Closer + criar tarefas de follow-up<br>
+<strong>📋 Ações na visita (Coordenadora):</strong><br>
+1. Recepção pelo nome (MCP 4)<br>
+2. Tour estratégico (MCP 5) — conectar cada espaço com dores do lead<br>
+3. Momento UAU: cajueiro + casa da vó<br>
+4. Degustação (MCP 6)<br>
+5. Proposta com ancoragem de valor (MCP 7)<br><br>
+<strong>📝 Registrar no CRM (obrigatório):</strong><br>
+• 3 pontos que mais valorizaram<br>
+• Objeções levantadas<br>
+• Escolas comparando<br>
+• Score emocional (1-5)<br>
+• Probabilidade de fechamento (%)
+</div>
+</div>
+
+</div><!-- /action-grid -->
+</div><!-- /cm-actions -->
+</div><!-- /cadence-master -->
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CADÊNCIA 2 — SEM RESPOSTA
+     ══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="c2">
+<div class="ch-tag">Pipeline 1 — Aquisição</div>
+<div class="ch-title">Cadência: Lead Sem Resposta</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="cadence-master">
+<div class="cm-header">
+<div class="cm-pipeline" style="color:var(--orange)">Pipeline 1 — Contingência</div>
+<div class="cm-title">Cadência de Lead Sem Resposta</div>
+<div class="cm-desc">Quando o lead não responde | 5 tentativas em 7 dias | Se não responder → Pipeline 4</div>
+</div>
+<div class="cm-timeline-wrap">
+<div class="cm-timeline">
+<div class="cm-line" style="background:var(--orange)"></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 1</span></div><div class="cm-day">+3h</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Cutucada gentil</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 2</span></div><div class="cm-day">+24h</div><div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon video">▶</div></div><div class="cm-label">Conteúdo de valor<br>VID-01</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">+48h</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Oferecer 2 horários<br>de visita</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">+5 dias</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Última tentativa<br>Empatia + porta aberta</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">+7 dias</div><div class="cm-icons"><div class="cm-icon auto">⚙</div></div><div class="cm-label">Automação<br>→ Pipeline 4</div></div>
+</div>
+</div>
+<div class="cm-legend">
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#25D366"></div>WhatsApp</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#FF0050"></div>Vídeo</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--ink)"></div>Automação</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--purple)"></div>Ad ativo</div>
+</div>
+<div class="cm-actions">
+<div class="cm-actions-title">📋 Plano de Ação</div>
+<div class="action-grid">
+<div class="action-card"><div class="action-card-header" style="background:var(--orange)">+24h — Conteúdo de Valor <span class="tag tag-video">VID-01</span></div><div class="action-card-body">
+<div class="mini-script">Oi, <em>[Nome]</em>! Sei que a rotina é corrida 😊<br>Fique à vontade pra responder quando puder!<br>Enquanto isso, olha como é a rotina dos nossos pequenos:<br><em>[ENVIAR VID-01: Tour 15s]</em></div>
+<strong>📡 Ads ativos:</strong> AD 1 (Institucional) + AD 2 (Método ESI) — remarketing no Instagram enquanto lead está frio<br>
+<strong>🧠 Gatilho:</strong> Curiosidade visual — mesmo sem responder, o lead VÊ o ad
+</div></div>
+<div class="action-card"><div class="action-card-header" style="background:#B45309">+5 dias — Última Tentativa</div><div class="action-card-body">
+<div class="mini-script"><em>[Nome]</em>, sei que o timing pode não ser agora, e tudo bem!<br>Se mudar de ideia, estou aqui. A Vida Educar vai estar de braços abertos 💛</div>
+<strong>🎯 Gatilho CRM (+7 dias):</strong> Automação move para Pipeline 4 + tag "Lead Frio - Sem Resposta"<br>
+<strong>📡 Ad continua:</strong> AD 1 mantém awareness por mais 30 dias
+</div></div>
+</div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CADÊNCIA 3 — PÓS-VISITA / FECHAMENTO
+     ══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="c3">
+<div class="ch-tag">Pipeline 2 — Matrícula</div>
+<div class="ch-title">Cadência: Pós-Visita → Fechamento</div>
+<div class="ch-rule"></div>
+<div class="ch-desc">7 touchpoints em 30 dias para converter visita em matrícula. Meta: 75% conversão.</div>
+</div>
+
+<div class="cadence-master">
+<div class="cm-header">
+<div class="cm-pipeline" style="color:var(--green)">Pipeline 2 — Matrícula</div>
+<div class="cm-title">Cadência Pós-Visita → Fechamento</div>
+<div class="cm-desc">Visita Realizada → Contrato Assinado | 7 touchpoints em 30 dias | 80% das vendas: 5º-12º contato</div>
+</div>
+<div class="cm-timeline-wrap">
+<div class="cm-timeline">
+<div class="cm-line" style="background:var(--green)"></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 4</span><span class="cm-email-tag">EMAIL 4</span></div><div class="cm-day">D+1</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Follow-up emocional<br>Script 5</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 3</span></div><div class="cm-day">D+2</div><div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon video">▶</div></div><div class="cm-label">Prova social<br>Script 6 + VID-03</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+5</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Check-in<br>Script 7</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 5</span><span class="cm-email-tag">EMAIL 5</span></div><div class="cm-day">D+7</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Escassez sutil<br>Script 8</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+10</div><div class="cm-icons"><div class="cm-icon phone">📞</div></div><div class="cm-label">Ligação pessoal<br>Script 9</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-email-tag">EMAIL 6</span></div><div class="cm-day">D+15</div><div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon video">▶</div></div><div class="cm-label">Conteúdo educativo<br>Script 10 + VID-04</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+20</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Última tentativa<br>Script 11</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+30</div><div class="cm-icons"><div class="cm-icon auto">⚙</div></div><div class="cm-label">Sem resposta?<br>→ Pipeline 4</div></div>
+</div>
+</div>
+<div class="cm-legend">
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#25D366"></div>WhatsApp</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--orange)"></div>Telefone</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#FF0050"></div>Vídeo</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--ink)"></div>Automação</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--purple)"></div>Ad</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--red)"></div>Email</div>
+</div>
+<div class="cm-actions">
+<div class="cm-actions-title">📋 Plano de Ação Detalhado</div>
+<div class="action-grid">
+
+<div class="action-card"><div class="action-card-header" style="background:#15803D">D+1 — Follow-up Emocional <span class="tag tag-email">EMAIL 4</span> <span class="tag tag-ads">AD 4</span></div><div class="action-card-body">
+<div class="mini-script">Oi, <em>[Nome]</em>! 💛<br>Queria agradecer por terem vindo! Foi muito bom receber vocês.<br>Me conta: <em>o que acharam?</em><br>Lembrei de vocês quando vi <em>[REF. ESPECÍFICA DA VISITA — consultar notas CRM]</em> 😊</div>
+<strong>📧 Email 4:</strong> Resumo da visita — Tudo incluso na mensalidade + tabela + cardápio<br>
+<strong>📡 Ad 4:</strong> <span class="tag tag-ads">AD 4</span> "Imagina seu filho vivendo isso todos os dias" — foto criança feliz na escola<br>
+<strong>🧠 Gatilho:</strong> Personalização (referência específica) + Reciprocidade
+</div></div>
+
+<div class="action-card"><div class="action-card-header" style="background:#2D9F6F">D+2 — Prova Social <span class="tag tag-video">VID-03</span></div><div class="action-card-body">
+<div class="mini-script"><em>[Nome]</em>, queria compartilhar o que a <em>[mãe/pai real]</em> falou da experiência do filho:<br><em>[ENVIAR VID-03: Depoimento de pai]</em><br>Muitas famílias parecidas com vocês — profissionais da <em>[área]</em> — escolheram por <em>[ponto que valorizaram]</em>.</div>
+<strong>🎬 VID-03:</strong> Depoimento de pai (30-60s). Já gravado na etapa de pré-produção.<br>
+<strong>📡 Ad 3:</strong> Continua rodando — depoimentos como remarketing<br>
+<strong>🧠 Gatilho:</strong> Prova social + Identificação (mesma profissão/perfil)
+</div></div>
+
+<div class="action-card"><div class="action-card-header" style="background:#4AAF8F">D+7 — Escassez <span class="tag tag-ads">AD 5</span> <span class="tag tag-email">EMAIL 5</span></div><div class="action-card-body">
+<div class="mini-script"><em>[Nome]</em>, passando pra dar uma atualização 😊<br>Temos <b>[X] vagas</b> pra turma de <em>[faixa etária]</em> no período <em>[manhã/parcial/integral]</em>.<br>Muitas famílias visitando essa semana. Não quero que percam a oportunidade!<br>Quer que eu reserve um lugarzinho? 💛</div>
+<strong>📧 Email 5:</strong> Comparativo de valor — Tabela "Vida Educar vs. outras escolas"<br>
+<strong>📡 Ad 5:</strong> <span class="tag tag-ads">AD 5</span> Carrossel "Tudo incluso" — R$300 natação + R$200 nutri + R$250 psico = INCLUSO<br>
+<strong>🎬 Vídeo a gravar:</strong> <span class="tag tag-video">VID-04</span> Infográfico animado "O que está incluso na mensalidade" (15s, formato stories)<br>
+<strong>🧠 Gatilho:</strong> Escassez + Ancoragem de valor
+</div></div>
+
+<div class="action-card"><div class="action-card-header" style="background:var(--orange)">D+10 — Ligação Pessoal <span class="tag tag-phone">Telefone</span></div><div class="action-card-body">
+<strong>Roteiro da ligação (Script 9):</strong><br>
+1. Cumprimento: "Oi [Nome], aqui é a [SDR] da Vida Educar"<br>
+2. Abertura: "Queria saber como vocês estão em relação à decisão"<br>
+3. OUVIR 80% — anotar objeções reais<br>
+4. Se preço: "Posso enviar simulação comparativa?"<br>
+5. Se cônjuge: "Que tal visita rápida de 20min? Ou apresentação online?"<br>
+6. Se timing: "Posso te ligar em [mês]?"<br><br>
+<strong>🧠 Gatilho:</strong> Voz humana > texto. Demonstra cuidado genuíno.<br>
+<strong>📊 KPI:</strong> Objeções mapeadas → alimentam inteligência comercial
+</div></div>
+
+<div class="action-card"><div class="action-card-header" style="background:#6366F1">D+15 — Conteúdo Educativo <span class="tag tag-email">EMAIL 6</span> <span class="tag tag-video">VID-05</span></div><div class="action-card-body">
+<div class="mini-script"><em>[Nome]</em>, compartilho um conteúdo que os pais aqui adoram 📚<br><em>[ENVIAR VID-05 ou artigo]</em><br>Me conta depois o que acharam! 😊</div>
+<strong>📧 Email 6:</strong> "5 dúvidas mais comuns antes de matricular" — FAQ com respostas prontas<br>
+<strong>🎬 VID-05 a gravar:</strong> <span class="tag tag-video">VID-05</span> Psicóloga da escola falando "Por que a socialização precoce muda o futuro" (60s, formato reels). OU artigo sobre desenvolvimento infantil.<br>
+<strong>🧠 Gatilho:</strong> Autoridade (especialista da escola) + Educação
+</div></div>
+
+<div class="action-card"><div class="action-card-header" style="background:var(--ink)">D+20 a D+30 — Encerramento</div><div class="action-card-body">
+<strong>D+20 — Script 11 (última tentativa):</strong>
+<div class="mini-script"><em>[Nome]</em>, entendo que o timing pode não ser agora, e tudo bem!<br>Quando estiverem prontos, estaremos de braços abertos 💛<br>Um abraço caloroso pra família! 🤗</div>
+<strong>D+30 — Sem resposta:</strong><br>
+⚙ Automação: Mover para Pipeline 4 + tag "Lead Frio - Pós Visita" + motivo de perda obrigatório<br>
+📡 Ads: Desativar remarketing de conversão, manter apenas awareness (Ad 1)<br>
+🔄 Reativar em 90 dias ou próximo período de matrículas
+</div></div>
+
+</div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CADÊNCIA 4 — ONBOARDING
+     ══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="c4">
+<div class="ch-tag">Pipeline 2 → Pipeline 3</div>
+<div class="ch-title">Cadência: Onboarding (30 dias)</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="cadence-master">
+<div class="cm-header">
+<div class="cm-pipeline" style="color:var(--purple)">Pipeline 2 → 3 — Transição</div>
+<div class="cm-title">Cadência de Onboarding — Primeiros 30 Dias</div>
+<div class="cm-desc">Matrícula → Aluno Adaptado | 4 entrevistas + 5 touchpoints | Email 7 (Welcome Pack)</div>
+</div>
+<div class="cm-timeline-wrap">
+<div class="cm-timeline">
+<div class="cm-line" style="background:var(--purple)"></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-email-tag">EMAIL 7</span></div><div class="cm-day">D+0</div><div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon agenda">📱</div></div><div class="cm-label">Boas-vindas<br>Script 12 + Welcome</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+1-5</div><div class="cm-icons"><div class="cm-icon presencial">🏠</div></div><div class="cm-label">4 Entrevistas<br>Psico+Nutri+Enf+Ped</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+3</div><div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon video">▶</div></div><div class="cm-label">Check-in + Foto<br>Script 13</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+7</div><div class="cm-icons"><div class="cm-icon agenda">📱</div></div><div class="cm-label">Relatório 1ª semana<br>Agenda Edu</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+15</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Check-in profundo<br>Script 14</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 6</span></div><div class="cm-day">D+30</div><div class="cm-icons"><div class="cm-icon form">📋</div><div class="cm-icon gift">🎁</div></div><div class="cm-label">NPS + Indicação<br>Script 15</div></div>
+</div>
+</div>
+<div class="cm-legend">
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#25D366"></div>WhatsApp</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--purple)"></div>Agenda Edu</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--blue-dp)"></div>Presencial</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#FF0050"></div>Vídeo/Foto</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--yellow-dk)"></div>Formulário</div>
+</div>
+<div class="cm-actions">
+<div class="cm-actions-title">📋 Plano de Ação</div>
+<div class="action-grid">
+<div class="action-card"><div class="action-card-header" style="background:var(--purple)">D+0 — Boas-vindas <span class="tag tag-email">EMAIL 7</span></div><div class="action-card-body">
+<strong>📝 Script 12:</strong> Mensagem de celebração + próximos passos + cronograma entrevistas<br>
+<strong>📧 Email 7:</strong> Welcome Pack — links Agenda Edu, calendário, cardápio, lista materiais, contatos<br>
+<strong>⚙ Automação:</strong> Disparar email + criar 4 tarefas de entrevista + acesso Agenda Edu
+</div></div>
+<div class="action-card"><div class="action-card-header" style="background:#6D28D9">D+3 — Check-in + Foto/Vídeo</div><div class="action-card-body">
+<strong>📝 Script 13:</strong> "Como o [criança] está se sentindo?" + enviar foto/vídeo REAL da criança na escola<br>
+<strong>🎬 Conteúdo:</strong> Coordenadora tira foto da criança brincando/comendo/na atividade e envia. PERSONALIZADO, não genérico.<br>
+<strong>🧠 Gatilho:</strong> Cuidado genuíno — prova de que a criança está feliz
+</div></div>
+<div class="action-card"><div class="action-card-header" style="background:var(--green)">D+30 — NPS + Indicação <span class="tag tag-ads">AD 6</span></div><div class="action-card-body">
+<strong>📝 Script 15:</strong> Pesquisa rápida (3 perguntas) + pedido sutil de indicação<br>
+<strong>📡 Ad 6:</strong> <span class="tag tag-ads">AD 6</span> "Programa Família que Indica" — Remarketing para alunos ativos<br>
+<strong>⚙ Automação:</strong> Se NPS ≥ 8 → Tag "Promotor" + ativar programa indicação. Se NPS ≤ 6 → Tag "Detrator" + alerta Direção.
+</div></div>
+</div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CADÊNCIA 5 — RETENÇÃO ANUAL
+     ══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="c5">
+<div class="ch-tag">Pipeline 3 — Retenção</div>
+<div class="ch-title">Cadência: Retenção & Rematrícula</div>
+<div class="ch-rule"></div>
+<div class="ch-desc">Ciclo anual completo: da adaptação à rematrícula garantida.</div>
+</div>
+
+<div class="cadence-master">
+<div class="cm-header">
+<div class="cm-pipeline" style="color:var(--yellow-dk)">Pipeline 3 — Retenção</div>
+<div class="cm-title">Cadência Anual de Retenção & Rematrícula</div>
+<div class="cm-desc">Ciclo completo Jan-Dez | Meta: 90% rematrícula | Emails 8-10 + Ads 6-7</div>
+</div>
+<div class="cm-timeline-wrap">
+<div class="cm-timeline">
+<div class="cm-line" style="background:var(--yellow-dk)"></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-email-tag">EMAIL 8</span></div><div class="cm-day">Trimestre 1</div><div class="cm-icons"><div class="cm-icon agenda">📱</div><div class="cm-icon form">📋</div></div><div class="cm-label">Relatório + NPS<br>Newsletter mensal</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-email-tag">EMAIL 9</span></div><div class="cm-day">Trimestre 2</div><div class="cm-icons"><div class="cm-icon agenda">📱</div><div class="cm-icon wpp">💬</div></div><div class="cm-label">Relatório semestral<br>Aniversários</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 6</span></div><div class="cm-day">Agosto</div><div class="cm-icons"><div class="cm-icon form">📋</div></div><div class="cm-label">Pesquisa satisfação<br>Completa</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">Setembro</div><div class="cm-icons"><div class="cm-icon presencial">🏠</div></div><div class="cm-label">Reunião individual<br>Evolução + Novidades</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 7</span><span class="cm-email-tag">EMAIL 10</span></div><div class="cm-day">Outubro</div><div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon agenda">📱</div></div><div class="cm-label">Rematrícula Early Bird<br>Script 17</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">Novembro</div><div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon phone">📞</div></div><div class="cm-label">Follow-up<br>Script 18</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">Dezembro</div><div class="cm-icons"><div class="cm-icon phone">📞</div><div class="cm-icon alert">⚠</div></div><div class="cm-label">Urgência final<br>Script 19</div></div>
+</div>
+</div>
+<div class="cm-legend">
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#25D366"></div>WhatsApp</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--orange)"></div>Telefone</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--blue-dp)"></div>Presencial</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--purple)"></div>Agenda Edu</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--yellow-dk)"></div>Formulário</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--red)"></div>Email/Alerta</div>
+</div>
+<div class="cm-actions">
+<div class="cm-actions-title">📋 Plano de Ação</div>
+<div class="action-grid">
+<div class="action-card"><div class="action-card-header" style="background:var(--yellow-dk)">Trimestre 1-2 — Engajamento Contínuo <span class="tag tag-email">EMAILS 8-9</span></div><div class="action-card-body">
+<strong>Newsletter mensal (Email 8-9):</strong> Destaques do mês + agenda + dica nutri + dica psicóloga<br>
+<strong>Aniversários (Script 16):</strong> Mensagem + vídeo da turma cantando parabéns<br>
+<strong>Agenda Edu:</strong> Relatórios semanais + fotos de atividades<br>
+<strong>🎬 VID-06 a gravar:</strong> <span class="tag tag-video">VID-06</span> Compilação mensal "Melhores momentos" (30s) para stories/newsletter
+</div></div>
+<div class="action-card"><div class="action-card-header" style="background:var(--orange)">Agosto — Pesquisa de Satisfação</div><div class="action-card-body">
+<strong>Formulário completo:</strong> NPS + satisfação por área + intenção rematrícula + sugestões<br>
+<strong>📡 Ad 6:</strong> "Programa Família que Indica" — reforçar antes do período de matrículas<br>
+<strong>⚙ Automação:</strong> NPS ≤ 6 → alerta IMEDIATO → Cadência de Resgate<br>
+<strong>📊 Dado crítico:</strong> Quem respondeu "talvez" ou "não" na intenção → lista prioritária para reunião individual
+</div></div>
+<div class="action-card"><div class="action-card-header" style="background:#7C3AED">Outubro — Rematrícula <span class="tag tag-ads">AD 7</span> <span class="tag tag-email">EMAIL 10</span></div><div class="action-card-body">
+<strong>📝 Script 17:</strong> Novidades do próximo ano + condições Early Bird (até 20% desconto)<br>
+<strong>📧 Email 10:</strong> Rematrícula Early Bird — novidades + condições + deadline<br>
+<strong>📡 Ad 7:</strong> <span class="tag tag-ads">AD 7</span> "Rematrícula com condições especiais" — remarketing apenas para alunos ativos<br>
+<strong>🧠 Gatilho:</strong> Novidade + Escassez + Benefício exclusivo para quem já é da família
+</div></div>
+<div class="action-card"><div class="action-card-header" style="background:var(--red)">Nov-Dez — Urgência</div><div class="action-card-body">
+<strong>📝 Script 18 (Nov):</strong> Follow-up gentil para quem não confirmou<br>
+<strong>📝 Script 19 (Dez):</strong> Deadline + "Reservamos a vaga, mas precisamos da confirmação"<br>
+<strong>📞 Ligação:</strong> Para famílias em dúvida — ouvir e resolver objeções<br>
+<strong>⚠ Quem não rematricular:</strong> Reunião de resgate (Cadência 6) antes de dar como perdido
+</div></div>
+</div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CADÊNCIA 6 — RESGATE
+     ══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="c6">
+<div class="ch-tag">Pipeline 3 — Emergência</div>
+<div class="ch-title">Cadência: Resgate "Em Risco"</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="cadence-master">
+<div class="cm-header">
+<div class="cm-pipeline" style="color:var(--red)">Pipeline 3 — Emergência</div>
+<div class="cm-title">Cadência de Resgate — Família "Em Risco"</div>
+<div class="cm-desc">Protocolo de emergência | SLA: 24h | Triggers: NPS ≤6, inadimplência 60d+, pedido transferência</div>
+</div>
+<div class="cm-timeline-wrap">
+<div class="cm-timeline">
+<div class="cm-line" style="background:var(--red)"></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">Hora 0</div><div class="cm-icons"><div class="cm-icon alert">⚠</div></div><div class="cm-label">Alerta disparado<br>Avaliação</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">24h</div><div class="cm-icons"><div class="cm-icon phone">📞</div></div><div class="cm-label">Ligação empática<br>"Queremos ouvir"</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">48-72h</div><div class="cm-icons"><div class="cm-icon presencial">🏠</div></div><div class="cm-label">Reunião presencial<br>Plano de ação</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+7</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Follow-up<br>"Está funcionando?"</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+30</div><div class="cm-icons"><div class="cm-icon form">📋</div></div><div class="cm-label">NPS de resgate<br>→ Engajamento</div></div>
+</div>
+</div>
+<div class="cm-legend">
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--red)"></div>Alerta</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--orange)"></div>Telefone</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--blue-dp)"></div>Presencial</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#25D366"></div>WhatsApp</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--yellow-dk)"></div>Formulário</div>
+</div>
+<div class="cm-actions">
+<div class="cm-actions-title">📋 Plano de Ação — Sem ads nesta cadência (relação humana pura)</div>
+<div class="action-grid">
+<div class="action-card"><div class="action-card-header" style="background:var(--red)">24h — Ligação Empática</div><div class="action-card-body">
+<strong>Quem liga:</strong> Coordenadora (se pedagógico) ou Direção (se grave)<br>
+<strong>Tom:</strong> Escuta pura. NÃO defender a escola. OUVIR primeiro.<br>
+<strong>Roteiro:</strong> "Percebemos que [situação]. Queremos ouvir vocês e resolver juntos. O que podemos fazer melhor?"<br>
+<strong>⚙ CRM:</strong> Registrar feedback completo + classificar: Pedagógico / Financeiro / Comunicação / Estrutural
+</div></div>
+<div class="action-card"><div class="action-card-header" style="background:#991B1B">48-72h — Reunião + Plano</div><div class="action-card-body">
+<strong>Presencial obrigatório.</strong> Coordenadora + profissional relevante (psicóloga se emocional, financeiro se inadimplência).<br>
+<strong>Saída:</strong> Plano de ação escrito com prazos. Compartilhar com os pais.<br>
+<strong>D+7:</strong> Follow-up: "A ação acordada está funcionando?"<br>
+<strong>D+30:</strong> Novo NPS pontual. Se subiu → mover de volta para "Engajamento". Se não → escalar para Direção.
+</div></div>
+</div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CADÊNCIA 7 — REATIVAÇÃO
+     ══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="c7">
+<div class="ch-tag">Pipeline 4 — Reativação</div>
+<div class="ch-title">Cadência: Recuperação de Leads Frios</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="cadence-master">
+<div class="cm-header">
+<div class="cm-pipeline" style="color:var(--orange)">Pipeline 4 — Reativação</div>
+<div class="cm-title">Cadência de Reativação — Win-back</div>
+<div class="cm-desc">3 tentativas em 15 dias | Emails 11-12 | Ads 8 (FOMO) | Se não responder → Arquivo Morto</div>
+</div>
+<div class="cm-timeline-wrap">
+<div class="cm-timeline">
+<div class="cm-line" style="background:var(--orange)"></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 8</span></div><div class="cm-day">Dia 0</div><div class="cm-icons"><div class="cm-icon auto">⚙</div></div><div class="cm-label">Trigger sazonal<br>Ativa cadência</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-email-tag">EMAIL 11</span></div><div class="cm-day">Dia 1</div><div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon video">▶</div></div><div class="cm-label">Novidade + Vídeo<br>Script 20</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">Dia 8</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Convite evento<br>Script 21</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-email-tag">EMAIL 12</span></div><div class="cm-day">Dia 15</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Última tentativa<br>Script 22</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">Dia 16+</div><div class="cm-icons"><div class="cm-icon auto">⚙</div></div><div class="cm-label">Sem resposta<br>→ Arquivo Morto</div></div>
+</div>
+</div>
+<div class="cm-legend">
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#25D366"></div>WhatsApp</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#FF0050"></div>Vídeo</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--ink)"></div>Automação</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--purple)"></div>Ad</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--red)"></div>Email</div>
+</div>
+<div class="cm-actions">
+<div class="cm-actions-title">📋 Plano de Ação</div>
+<div class="action-grid">
+<div class="action-card"><div class="action-card-header" style="background:var(--orange)">Dia 1 — Novidade <span class="tag tag-email">EMAIL 11</span> <span class="tag tag-ads">AD 8</span></div><div class="action-card-body">
+<div class="mini-script">Oi, <em>[Nome]</em>! Aqui é a <em>[SDR]</em> da Vida Educar 😊<br>Lembrei de vocês! Queria compartilhar uma novidade:<br><em>[NOVIDADE REAL + ENVIAR VID-07]</em><br>O(A) <em>[criança]</em> já está numa escola ou ainda pesquisando?</div>
+<strong>🎬 VID-07:</strong> <span class="tag tag-video">VID-07</span> Vídeo da novidade (novo espaço, nova atividade, conquista). 15-30s.<br>
+<strong>📧 Email 11:</strong> "Muita coisa mudou na Vida Educar. Vem ver!" — fotos + novidades<br>
+<strong>📡 Ad 8:</strong> <span class="tag tag-ads">AD 8</span> "Últimas vagas [ano]" — FOMO + escassez. Rodar durante todo período de matrículas (Out-Jan)
+</div></div>
+<div class="action-card"><div class="action-card-header" style="background:#92400E">Dia 8-15 — Evento + Última <span class="tag tag-email">EMAIL 12</span></div><div class="action-card-body">
+<strong>📝 Script 21 (Dia 8):</strong> Convite para Open House / Dia da Família<br>
+<strong>📝 Script 22 (Dia 15):</strong> "Já encontraram a escola ideal? Se sim, tudo de bom! Se não, estamos aqui."<br>
+<strong>📧 Email 12:</strong> "Últimas vagas [ano+1]" — Vagas por turma + CTA<br>
+<strong>🧠 Gatilho:</strong> Gentileza + Sem pressão + Porta aberta<br>
+<strong>⚙ Dia 16+:</strong> Sem resposta = Arquivo Morto. Reativar apenas 1x/ano.
+</div></div>
+</div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CADÊNCIA 8 — INDICAÇÃO
+     ══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="c8">
+<div class="ch-tag">Pipeline 3 — Crescimento</div>
+<div class="ch-title">Cadência: "Família que Indica"</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="cadence-master">
+<div class="cm-header">
+<div class="cm-pipeline" style="color:var(--green)">Pipeline 3 — Programa de Indicação</div>
+<div class="cm-title">Cadência "Família que Indica"</div>
+<div class="cm-desc">D+30 pós-matrícula + reforço trimestral | NPS 67 = 35 promotores = maior canal de aquisição | Ad 6</div>
+</div>
+<div class="cm-timeline-wrap">
+<div class="cm-timeline">
+<div class="cm-line" style="background:var(--green)"></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">D+30</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Pedido sutil<br>"Conhece alguém?"</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 6</span></div><div class="cm-day">Trim 1</div><div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon gift">🎁</div></div><div class="cm-label">Lembrete programa<br>Benefício ativo</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">Trim 2</div><div class="cm-icons"><div class="cm-icon wpp">💬</div></div><div class="cm-label">Resultado social<br>"Já indicaram X!"</div></div>
+<div class="cm-step"><div class="cm-ads"><span class="cm-ad-tag">AD 6</span></div><div class="cm-day">Trim 3</div><div class="cm-icons"><div class="cm-icon wpp">💬</div><div class="cm-icon gift">🎁</div></div><div class="cm-label">Pré-matrículas<br>"Indique e ganhe mais!"</div></div>
+<div class="cm-step"><div class="cm-ads"></div><div class="cm-day">Trim 4</div><div class="cm-icons"><div class="cm-icon presencial">🏠</div><div class="cm-icon gift">🎁</div></div><div class="cm-label">Reconhecimento<br>Embaixadores</div></div>
+</div>
+</div>
+<div class="cm-legend">
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#25D366"></div>WhatsApp</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:#E91E63"></div>Recompensa</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--blue-dp)"></div>Presencial</div>
+<div class="cm-legend-item"><div class="cm-legend-dot" style="background:var(--purple)"></div>Ad</div>
+</div>
+<div class="cm-actions">
+<div class="cm-actions-title">📋 Recompensas e Ações</div>
+<div class="action-grid">
+<div class="action-card"><div class="action-card-header" style="background:var(--green)">Programa de Recompensas</div><div class="action-card-body">
+<strong>Indicação que agenda visita:</strong> Brinde exclusivo Vida Educar<br>
+<strong>Indicação que matricula (Berçário):</strong> 1 mensalidade de desconto + R$500 para indicador<br>
+<strong>Indicação que matricula (Infantil):</strong> R$500 desconto + R$300-400 para indicador<br>
+<strong>2+ indicações que viram matrícula:</strong> Upgrade para <strong>Embaixador Vida Educar</strong> (benefícios exclusivos todo ano)<br><br>
+<strong>📡 Ad 6:</strong> Stories/Feed "Indique uma família e ganhe benefícios" — rodar para público de alunos ativos
+</div></div>
+</div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CONFIG CRM
+     ══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="config">
+<div class="ch-tag">Configuração</div>
+<div class="ch-title">Resumo de Vídeos, Ads e Emails</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section">
+<table>
+<tr><th>ID</th><th>Peça</th><th>Formato</th><th>Onde Usar</th><th>Urgência</th></tr>
+<tr><td><strong>VID-01</strong></td><td>Tour rápido escola (cajueiro+piscina+sala)</td><td>Reels 15s</td><td>Script 1B, Ad 1</td><td style="color:var(--red);font-weight:700">AGORA</td></tr>
+<tr><td><strong>VID-02</strong></td><td>"Um dia na Vida Educar" rotina completa</td><td>Vídeo 60s</td><td>Email 2, Script 3</td><td style="color:var(--red);font-weight:700">AGORA</td></tr>
+<tr><td><strong>VID-03</strong></td><td>3 depoimentos de pais reais</td><td>Vídeo 30-60s cada</td><td>Script 6, Ad 3, Email prova social</td><td style="color:var(--red);font-weight:700">AGORA</td></tr>
+<tr><td><strong>VID-04</strong></td><td>Infográfico "Tudo incluso" animado</td><td>Stories 15s</td><td>Ad 5, Script 8</td><td style="color:var(--orange);font-weight:700">Semana 1</td></tr>
+<tr><td><strong>VID-05</strong></td><td>Psicóloga: "Socialização precoce"</td><td>Reels 60s</td><td>Script 10, Email 6</td><td style="color:var(--orange);font-weight:700">Semana 1</td></tr>
+<tr><td><strong>VID-06</strong></td><td>Compilação "Melhores momentos" mensal</td><td>Stories 30s</td><td>Newsletter, redes</td><td style="color:var(--blue);font-weight:700">Recorrente</td></tr>
+<tr><td><strong>VID-07</strong></td><td>Novidade da escola (para reativação)</td><td>Vídeo 15-30s</td><td>Script 20, Email 11</td><td style="color:var(--blue);font-weight:700">Sazonal</td></tr>
+</table>
+</div>
+
+<div class="section">
+<table>
+<tr><th>ID</th><th>Ad</th><th>Público CRM</th><th>Formato</th><th>Objetivo</th></tr>
+<tr><td><strong>AD 1</strong></td><td>Institucional — "Escola que transforma"</td><td>Leads novos + Lookalike</td><td>Carrossel / Reels</td><td>Tráfego → WhatsApp</td></tr>
+<tr><td><strong>AD 2</strong></td><td>Método ESI — "Único em Manaus"</td><td>Leads qualificados</td><td>Carrossel 5 slides</td><td>Engajamento</td></tr>
+<tr><td><strong>AD 3</strong></td><td>Depoimentos pais reais</td><td>Todos exceto alunos</td><td>Vídeo 30-60s</td><td>Prova social</td></tr>
+<tr><td><strong>AD 4</strong></td><td>"Imagina seu filho aqui"</td><td>Visitaram, não fecharam</td><td>Imagem única</td><td>Conversão</td></tr>
+<tr><td><strong>AD 5</strong></td><td>"Tudo incluso" comparativo</td><td>Visitaram, não fecharam</td><td>Carrossel comparativo</td><td>Conversão</td></tr>
+<tr><td><strong>AD 6</strong></td><td>"Família que Indica"</td><td>Alunos ativos</td><td>Stories/Feed</td><td>Indicação</td></tr>
+<tr><td><strong>AD 7</strong></td><td>Rematrícula Early Bird</td><td>Alunos ativos (Set-Dez)</td><td>Stories + Feed</td><td>Retenção</td></tr>
+<tr><td><strong>AD 8</strong></td><td>"Últimas vagas" FOMO</td><td>Leads frios (Out-Jan)</td><td>Stories urgência</td><td>Win-back</td></tr>
+</table>
+</div>
+
+<div class="section">
+<table>
+<tr><th>ID</th><th>Email</th><th>Trigger CRM</th><th>Pipeline</th></tr>
+<tr><td><strong>EMAIL 1</strong></td><td>Boas-vindas — "Conheça a escola"</td><td>Lead qualificado</td><td>P1</td></tr>
+<tr><td><strong>EMAIL 2</strong></td><td>"Um dia na Vida Educar" — rotina</td><td>+48h sem agendar</td><td>P1</td></tr>
+<tr><td><strong>EMAIL 3</strong></td><td>"Sua visita confirmada"</td><td>Visita agendada</td><td>P1</td></tr>
+<tr><td><strong>EMAIL 4</strong></td><td>Resumo pós-visita + tabela</td><td>D+1 pós-visita</td><td>P2</td></tr>
+<tr><td><strong>EMAIL 5</strong></td><td>Comparativo de valor</td><td>D+7 sem fechar</td><td>P2</td></tr>
+<tr><td><strong>EMAIL 6</strong></td><td>FAQ — 5 dúvidas mais comuns</td><td>D+12 sem fechar</td><td>P2</td></tr>
+<tr><td><strong>EMAIL 7</strong></td><td>Welcome Pack</td><td>Contrato assinado</td><td>P2→P3</td></tr>
+<tr><td><strong>EMAIL 8-9</strong></td><td>Newsletter mensal</td><td>1º dia útil do mês</td><td>P3</td></tr>
+<tr><td><strong>EMAIL 10</strong></td><td>Rematrícula Early Bird</td><td>Outubro (anual)</td><td>P3</td></tr>
+<tr><td><strong>EMAIL 11</strong></td><td>"Muita coisa mudou" — Win-back</td><td>Lead frio + 60 dias</td><td>P4</td></tr>
+<tr><td><strong>EMAIL 12</strong></td><td>"Últimas vagas" — Urgência</td><td>Período matrículas</td><td>P4</td></tr>
+</table>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+<strong>VIDA EDUCAR</strong> — Master CRM: Pipelines, Cadências, Scripts, Emails, Ads & Conteúdo<br>
+Documento Operacional Unificado — Equipe Comercial, Marketing e CRM<br>
+Março 2026 | <strong>Mind7</strong> — Desenvolvimento Humano nas 7 Saúdes
+</div>
+
+</body>
+</html>

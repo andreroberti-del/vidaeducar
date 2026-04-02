@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook Master — Vida Educar</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0099FF;--blue-md:#4A75FF;--blue-dp:#475EC2;--yellow:#FFC536;--yellow-dk:#E5A81F;--ink:#1A1A2E;--cream:#FDFBF7;--g50:#F8F9FC;--g100:#F0F1F6;--g200:#E2E4ED;--g300:#C8CBDA;--g500:#7A7F9C;--g700:#4A4E68;--white:#FFF;--green:#2D9F6F;--gbg:#E8F7F0;--red:#D94F4F;--rbg:#FDF0F0;--orange:#E8860C;--obg:#FEF6E8;--purple:#7C5CFC;--pbg:#F3F0FF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito Sans',sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;font-size:14px}
+@media print{.no-print{display:none!important}.cover{min-height:100vh;page-break-after:always}.chapter{page-break-before:always}.section,.cadence-master{box-shadow:none!important;border:1px solid var(--g200);page-break-inside:avoid}body{background:#fff}@page{margin:12mm}.action-grid{grid-template-columns:1fr!important}.cm-timeline-wrap{overflow:visible}}
+
+/* ═══ COVER ═══ */
+.cover{min-height:100vh;background:linear-gradient(160deg,var(--blue-dp) 0%,var(--blue-md) 40%,var(--blue) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:60px 40px;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;top:-20%;right:-15%;width:70%;height:140%;background:radial-gradient(ellipse,rgba(255,197,54,.1) 0%,transparent 65%);pointer-events:none}
+.cover-content{position:relative;z-index:2;max-width:760px}
+.cover-badge{display:inline-block;border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:8px 24px;font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:40px;color:rgba(255,255,255,.7)}
+.cover h1{font-family:'Lora',serif;font-size:64px;font-weight:600;line-height:1;margin-bottom:8px;letter-spacing:-2px}
+.cover h1 em{font-style:italic;font-weight:500;color:var(--yellow)}
+.cover h2{font-size:15px;font-weight:400;color:rgba(255,255,255,.55);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.cover-sub{font-family:'Lora',serif;font-size:18px;font-style:italic;color:rgba(255,255,255,.4);margin-bottom:44px}
+.cover-stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap}
+.cs-v{font-family:'Lora',serif;font-size:30px;font-weight:600;color:var(--yellow);line-height:1}
+.cs-l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px}
+.cover-footer{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:10px;color:rgba(255,255,255,.2)}
+
+/* ═══ NAV ═══ */
+.nav{position:sticky;top:0;z-index:100;background:var(--ink);padding:0 16px;display:flex;align-items:center;gap:1px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{display:inline-block;color:rgba(255,255,255,.4);text-decoration:none;font-size:10px;font-weight:600;padding:12px 8px;border-bottom:2px solid transparent;transition:.2s}
+.nav a:hover{color:#fff;border-bottom-color:var(--yellow)}
+
+.container{max-width:1060px;margin:0 auto;padding:0 28px}
+
+/* ═══ CHAPTERS ═══ */
+.chapter{padding:52px 0 28px}
+.ch-tag{font-size:11px;font-weight:700;color:var(--yellow);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.ch-title{font-family:'Lora',serif;font-size:30px;font-weight:600;color:var(--blue-dp);line-height:1.15}
+.ch-rule{width:44px;height:3px;background:var(--yellow);margin-top:12px;border-radius:2px}
+.ch-desc{margin-top:10px;font-size:14px;color:var(--g500);max-width:640px}
+
+/* ═══ SECTIONS ═══ */
+.section{background:var(--white);border-radius:14px;padding:28px;margin-bottom:16px;box-shadow:0 1px 4px rgba(26,26,46,.04);border:1px solid var(--g100);border-left:4px solid transparent}
+.s-blue{border-left-color:var(--blue)}.s-green{border-left-color:var(--green)}.s-orange{border-left-color:var(--orange)}.s-purple{border-left-color:var(--purple)}.s-red{border-left-color:var(--red)}.s-yellow{border-left-color:var(--yellow)}
+.st{font-family:'Lora',serif;font-size:18px;font-weight:600;color:var(--blue-dp);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ic{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ic-b{background:#E8F2FF;color:var(--blue)}.ic-g{background:var(--gbg);color:var(--green)}.ic-o{background:var(--obg);color:var(--orange)}.ic-p{background:var(--pbg);color:var(--purple)}.ic-r{background:var(--rbg);color:var(--red)}.ic-y{background:#FFF6DC;color:var(--yellow-dk)}
+
+/* ═══ TABLES ═══ */
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}
+th{background:var(--blue-dp);color:#fff;padding:8px 12px;text-align:left;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+th:first-child{border-radius:6px 0 0 0}th:last-child{border-radius:0 6px 0 0}
+td{padding:8px 12px;border-bottom:1px solid var(--g100);vertical-align:top}
+tr:hover td{background:var(--g50)}
+
+/* ═══ CARDS ═══ */
+.cg{display:grid;gap:12px}.cg2{grid-template-columns:1fr 1fr}.cg3{grid-template-columns:repeat(3,1fr)}.cg4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:768px){.cg2,.cg3,.cg4{grid-template-columns:1fr}}
+.card{background:var(--g50);border:1px solid var(--g100);border-radius:10px;padding:16px}
+.card-l{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px}
+.card-v{font-family:'Lora',serif;font-size:22px;font-weight:600;color:var(--ink)}
+.card-d{font-size:11px;color:var(--g500);margin-top:3px}
+
+/* ═══ BADGES ═══ */
+.b{display:inline-block;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:600}
+.b-b{background:#E8F2FF;color:var(--blue)}.b-g{background:var(--gbg);color:var(--green)}.b-o{background:var(--obg);color:var(--orange)}.b-r{background:var(--rbg);color:var(--red)}.b-p{background:var(--pbg);color:var(--purple)}.b-y{background:#FFF6DC;color:var(--yellow-dk)}
+
+/* ═══ QUOTE ═══ */
+.quote{background:linear-gradient(135deg,var(--blue-dp),var(--blue-md));color:#fff;border-radius:12px;padding:24px 28px;margin:14px 0;font-family:'Lora',serif;font-size:15px;font-style:italic;line-height:1.6}
+.quote .a{color:var(--yellow);font-style:normal;font-weight:600}
+
+/* ═══ SCRIPT ═══ */
+.script{background:var(--ink);color:#fff;border-radius:10px;padding:16px 18px;margin:10px 0;font-size:12px;line-height:1.8;position:relative}
+.script::before{content:'💬';position:absolute;top:-10px;left:14px;background:var(--ink);padding:0 6px;font-size:14px}
+.script em{color:#93c5fd;font-style:normal}
+.script b{color:var(--yellow)}
+
+/* ═══ EMAIL ═══ */
+.email{border:2px solid var(--g200);border-radius:12px;overflow:hidden;margin:10px 0}
+.email-h{background:var(--g50);padding:12px 18px;border-bottom:1px solid var(--g200)}
+.email-subj{font-size:14px;font-weight:700;color:var(--ink)}
+.email-b{padding:18px;font-size:12px;line-height:1.8;color:var(--g700)}
+.email-cta{display:inline-block;background:var(--blue);color:#fff;padding:10px 24px;border-radius:100px;font-weight:700;font-size:12px;margin:10px 0}
+.email-f{padding:10px 18px;background:var(--g50);border-top:1px solid var(--g200);font-size:10px;color:var(--g500);text-align:center}
+.hl{background:var(--yellow);color:var(--ink);padding:1px 5px;border-radius:3px;font-weight:600}
+
+/* ═══ AD BOX ═══ */
+.ad{border:2px solid var(--g200);border-radius:12px;overflow:hidden;margin:10px 0;max-width:360px;display:inline-block;vertical-align:top;margin-right:14px}
+.ad-img{height:160px;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px;font-size:13px;font-weight:600;line-height:1.4}
+.ad-body{padding:14px 16px}
+.ad-hl{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.ad-desc{font-size:11px;color:var(--g500);margin-bottom:6px}
+.ad-btn{display:inline-block;background:var(--blue);color:#fff;padding:6px 16px;border-radius:6px;font-weight:700;font-size:11px}
+.ad-meta{font-size:9px;color:var(--g300);margin-top:6px}
+
+/* ═══ CADENCE MASTER ═══ */
+.cadence-master{margin:20px 0 32px;border-radius:16px;overflow:hidden;border:1px solid var(--g200);background:var(--white)}
+.cm-header{padding:22px 28px 16px;border-bottom:1px solid var(--g100)}
+.cm-pipe{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.cm-title{font-family:'Lora',serif;font-size:22px;font-weight:700;color:var(--ink)}
+.cm-desc{font-size:11px;color:var(--g500);margin-top:3px}
+.cm-tw{padding:18px 20px;background:linear-gradient(180deg,var(--g50),var(--white));overflow-x:auto}
+.cm-tl{display:flex;align-items:flex-start;position:relative;min-width:max-content;padding:0 16px}
+.cm-line{position:absolute;top:52px;left:36px;right:36px;height:3px;border-radius:2px;z-index:0}
+.cm-step{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;min-width:110px;flex:1;padding:0 4px}
+.cm-ads{display:flex;gap:3px;margin-bottom:6px;justify-content:center;min-height:20px;flex-wrap:wrap}
+.cm-at{font-size:8px;font-weight:700;padding:2px 7px;border-radius:100px;background:var(--purple);color:#fff}
+.cm-et{font-size:8px;font-weight:700;padding:2px 7px;border-radius:100px;background:var(--red);color:#fff}
+.cm-day{background:#fff;border-radius:100px;padding:3px 12px;font-size:10px;font-weight:700;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08);margin-bottom:8px;white-space:nowrap}
+.cm-icons{display:flex;flex-direction:column;align-items:center;gap:5px}
+.cm-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.cm-ic.wpp{background:#25D366}.cm-ic.ph{background:var(--orange)}.cm-ic.em{background:var(--red)}.cm-ic.ag{background:var(--purple)}.cm-ic.pr{background:var(--blue-dp)}.cm-ic.fm{background:var(--yellow-dk)}.cm-ic.au{background:var(--ink)}.cm-ic.vi{background:#FF0050}.cm-ic.gi{background:#E91E63}.cm-ic.al{background:var(--red)}
+.cm-lb{margin-top:6px;font-size:9px;font-weight:600;color:var(--g700);text-align:center;max-width:100px;line-height:1.3}
+.cm-leg{display:flex;gap:12px;flex-wrap:wrap;padding:10px 28px;background:var(--g50);border-top:1px solid var(--g100);border-bottom:1px solid var(--g100)}
+.cm-li{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:600;color:var(--g500)}
+.cm-ld{width:9px;height:9px;border-radius:50%}
+.cm-actions{padding:20px 24px}
+.cm-actions-t{font-family:'Lora',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:14px}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.ac{border:1px solid var(--g100);border-radius:10px;overflow:hidden;background:var(--g50)}
+.ac-h{padding:10px 14px;font-size:11px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ac-b{padding:12px 14px;font-size:11px;line-height:1.7;color:var(--g700)}
+.ac-b strong{color:var(--ink)}
+.ms{background:var(--ink);color:#fff;border-radius:6px;padding:10px 12px;margin:6px 0;font-size:10px;line-height:1.8}
+.ms em{color:#93c5fd;font-style:normal}.ms b{color:var(--yellow)}
+
+/* TAGS */
+.t{display:inline-block;padding:2px 6px;border-radius:3px;font-size:8px;font-weight:700;margin:1px}
+.t-w{background:#25D366;color:#fff}.t-e{background:var(--red);color:#fff}.t-a{background:var(--purple);color:#fff}.t-p{background:var(--orange);color:#fff}.t-au{background:var(--ink);color:#fff}.t-v{background:#FF0050;color:#fff}.t-c{background:var(--green);color:#fff}.t-tr{background:var(--blue);color:#fff}
+
+/* SWOT */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.swot-box{border-radius:12px;padding:20px;font-size:12px;line-height:1.8}
+.swot-box h4{font-family:'Lora',serif;font-size:16px;font-weight:700;margin-bottom:8px}
+@media(max-width:768px){.swot{grid-template-columns:1fr}}
+
+/* PERSONA */
+.persona{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.persona-card{flex:1;min-width:260px;border-radius:12px;overflow:hidden;border:1px solid var(--g100)}
+.persona-h{padding:16px;color:#fff}
+.persona-name{font-size:16px;font-weight:800}
+.persona-role{font-size:11px;opacity:.8;margin-top:2px}
+.persona-b{padding:16px;font-size:12px;line-height:1.7}
+.persona-item{margin:4px 0;display:flex;gap:6px}
+.persona-item strong{color:var(--ink);min-width:60px}
+
+/* FUNNEL */
+.funnel{display:flex;flex-direction:column;gap:3px;margin:14px 0}
+.funnel-s{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:8px;color:#fff;font-weight:600;font-size:12px}
+.funnel-n{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.funnel-m{margin-left:auto;font-size:10px;opacity:.8;font-weight:400}
+
+/* MCP */
+.mcp{border:2px solid var(--blue);border-radius:10px;padding:16px;margin:8px 0;position:relative}
+.mcp-badge{position:absolute;top:-10px;left:14px;background:var(--blue);color:#fff;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:700}
+.mcp-title{font-weight:800;color:var(--ink);font-size:14px;margin-top:6px}
+.mcp-detail{font-size:12px;color:var(--g500);margin-top:6px}
+.mcp-ok{background:var(--gbg);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:11px;color:var(--green)}
+.mcp-err{background:var(--rbg);border-radius:6px;padding:8px 12px;margin-top:6px;font-size:11px;color:var(--red)}
+
+/* OBJECTION */
+.obj{border-left:4px solid var(--orange);background:var(--obg);border-radius:0 10px 10px 0;padding:14px 16px;margin:8px 0}
+.obj-q{font-weight:700;color:var(--ink);margin-bottom:6px;font-size:13px}
+.obj-a{font-size:12px;color:var(--g700);line-height:1.7}
+
+/* GOLDEN */
+.golden{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin:12px 0}
+.gr{display:flex;gap:10px;padding:12px;border-radius:10px;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FDE68A}
+.gr-n{width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0}
+.gr-t{font-size:12px;font-weight:600;color:var(--ink)}
+.gr-d{font-size:10px;color:var(--g500);margin-top:1px}
+
+/* ALERT */
+.alert{border-radius:8px;padding:12px 16px;margin:10px 0;font-size:12px}
+.al-b{background:#E8F2FF;border-left:3px solid var(--blue);color:var(--blue-dp)}
+.al-g{background:var(--gbg);border-left:3px solid var(--green)}
+.al-o{background:var(--obg);border-left:3px solid var(--orange);color:#92400E}
+.al-r{background:var(--rbg);border-left:3px solid var(--red);color:#991B1B}
+
+/* METRIC ROW */
+.mr{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.mb{flex:1;min-width:120px;background:var(--white);border:1px solid var(--g200);border-radius:10px;padding:14px;text-align:center;border-top:3px solid var(--blue)}
+.mb .v{font-family:'Lora',serif;font-size:24px;font-weight:700}
+.mb .l{font-size:10px;color:var(--g500);margin-top:3px}
+
+/* CHECKLIST */
+.cl{list-style:none}
+.cl li{padding:4px 0;font-size:12px;display:flex;align-items:flex-start;gap:6px}
+.cl li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+
+.footer{background:var(--ink);color:rgba(255,255,255,.5);text-align:center;padding:24px;font-size:11px}
+.footer strong{color:#fff}
+@media(max-width:768px){.cover h1{font-size:36px}.section{padding:20px}.cm-step{min-width:90px}.ag{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     COVER
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="cover">
+<div class="cover-content">
+<div class="cover-badge">Documento Único — Comercial, CRM, Marketing & Operações</div>
+<h1>Playbook<br><em>Master</em></h1>
+<h2>Vida Educar — Escola de Educação Infantil | Manaus, AM</h2>
+<div class="cover-sub">"Vida e Família, uma parceria que dá certo — Transformando Vidas, impactando gerações"</div>
+<div class="cover-stats">
+<div><div class="cs-v">15</div><div class="cs-l">Capítulos</div></div>
+<div><div class="cs-v">4</div><div class="cs-l">Pipelines</div></div>
+<div><div class="cs-v">8</div><div class="cs-l">Cadências</div></div>
+<div><div class="cs-v">22</div><div class="cs-l">Scripts</div></div>
+<div><div class="cs-v">12</div><div class="cs-l">Emails</div></div>
+<div><div class="cs-v">8</div><div class="cs-l">Ads</div></div>
+<div><div class="cs-v">8</div><div class="cs-l">MCPs</div></div>
+<div><div class="cs-v">23</div><div class="cs-l">Automações</div></div>
+</div>
+</div>
+<div class="cover-footer">Versão 1.0 | Março 2026 | Mind7 — Desenvolvimento Humano nas 7 Saúdes | CRM: Kommo</div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<div class="nav no-print">
+<a href="#identidade">Identidade</a>
+<a href="#icp">ICP</a>
+<a href="#swot">SWOT</a>
+<a href="#jornada">Jornada</a>
+<a href="#mcps">MCPs</a>
+<a href="#pipelines">Pipelines</a>
+<a href="#scoring">Scoring</a>
+<a href="#cad-aquisicao" style="color:var(--yellow)">⚡ Cadências</a>
+<a href="#objecoes">Objeções</a>
+<a href="#comercial">Política</a>
+<a href="#kpis">KPIs</a>
+<a href="#rituais">Rituais</a>
+<a href="#conteudo">Conteúdo</a>
+<a href="#implantacao">Implantação</a>
+<a href="#regras">Regras Ouro</a>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CAP 1 — IDENTIDADE
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="identidade">
+<div class="ch-tag">Capítulo 01</div>
+<div class="ch-title">Identidade Institucional</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section s-blue">
+<div class="st"><span class="ic ic-b">🏫</span> Quem Somos</div>
+<div class="cg cg3">
+<div class="card" style="border-top:3px solid var(--blue)"><div class="card-l" style="color:var(--blue)">Missão</div><div style="font-weight:700;font-size:15px">Potencializar a infância — Desenvolver o Ser — Transformar vidas</div></div>
+<div class="card" style="border-top:3px solid var(--green)"><div class="card-l" style="color:var(--green)">Visão</div><div style="font-weight:700;font-size:15px">Ser referência pedagógica para o mundo em até 5 anos</div></div>
+<div class="card" style="border-top:3px solid var(--purple)"><div class="card-l" style="color:var(--purple)">Lema</div><div style="font-weight:700;font-size:15px">"Vida e Família, uma parceria que dá certo — Transformando Vidas, impactando gerações"</div></div>
+</div>
+<p style="margin-top:16px;font-weight:700;">Valores:</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+<span class="b b-b">Transparência</span><span class="b b-g">Responsabilidade</span><span class="b b-o">Mudança</span><span class="b b-r">Coragem</span><span class="b b-p">Socialização</span><span class="b b-b">Conquista</span><span class="b b-g">Análise Contínua</span>
+</div>
+</div>
+
+<div class="section s-blue">
+<div class="st"><span class="ic ic-y">⭐</span> Proposta de Valor Única (PVU)</div>
+<div class="quote">"A única escola de Manaus que integra o <span class="a">Método ESI</span> com estrutura acolhedora <span class="a">casa da vó</span>, equipe multidisciplinar completa (psicologia, nutrição, enfermagem, pedagogia) e alimentação monitorada — formando <span class="a">seres humanos</span>, não apenas alunos."</div>
+
+<p style="margin-top:16px;font-weight:700;">Pirâmide de Valor:</p>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+<div style="background:linear-gradient(135deg,#7C3AED,#6D28D9);color:#fff;padding:16px;border-radius:10px;text-align:center">
+<div style="font-size:10px;opacity:.7;text-transform:uppercase;letter-spacing:1px">Nível 3 — EXCLUSIVO (só a Vida Educar)</div>
+<div style="font-weight:700;margin-top:4px;font-size:13px">Método ESI | Equipe Multi Completa | Casa da Vó | 4 Entrevistas Onboarding | Protagonismo da Criança</div>
+</div>
+<div style="background:var(--blue);color:#fff;padding:14px;border-radius:10px;text-align:center">
+<div style="font-size:10px;opacity:.7;text-transform:uppercase;letter-spacing:1px">Nível 2 — Diferenciado (poucas oferecem)</div>
+<div style="font-weight:600;margin-top:3px;font-size:12px">Natação própria | Capoeira, Música, Circenses | Espaço ao ar livre | Nutricional diário</div>
+</div>
+<div style="background:var(--g300);color:var(--ink);padding:12px;border-radius:10px;text-align:center">
+<div style="font-size:10px;opacity:.6;text-transform:uppercase;letter-spacing:1px">Nível 1 — Básico (toda escola oferece)</div>
+<div style="font-weight:500;margin-top:3px;font-size:11px">Espaço físico seguro | Professores formados | Atividades pedagógicas</div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CAP 2 — ICP + PERSONAS
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="icp">
+<div class="ch-tag">Capítulo 02</div>
+<div class="ch-title">ICP & Buyer Personas</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section s-green">
+<div class="st"><span class="ic ic-g">🎯</span> Perfil de Cliente Ideal</div>
+<div class="quote">"Casal de profissionais com renda familiar R$20-40k, residentes em Manaus, que priorizam <span class="a">qualidade pedagógica</span> e <span class="a">atenção individualizada</span> acima do preço."</div>
+<div class="cg cg3" style="margin-top:14px">
+<div class="card"><div class="card-l" style="color:var(--blue)">Idade</div><div class="card-v">28-38</div><div class="card-d">anos (principal) | 25-45 (secundária)</div></div>
+<div class="card"><div class="card-l" style="color:var(--green)">Renda Familiar</div><div class="card-v">R$ 20-40k</div><div class="card-d">/mês | Classe A e B+</div></div>
+<div class="card"><div class="card-l" style="color:var(--orange)">Estado Civil</div><div class="card-v">88,5%</div><div class="card-d">Casados ou união estável</div></div>
+<div class="card"><div class="card-l" style="color:var(--purple)">Ticket Médio</div><div class="card-v">R$ 3.129</div><div class="card-d">/mês | LTV: R$ 163.200 (4 anos)</div></div>
+<div class="card"><div class="card-l" style="color:var(--red)">CAC</div><div class="card-v">R$ 900</div><div class="card-d">Payback: 1 mês | LTV/CAC: 181x</div></div>
+<div class="card"><div class="card-l" style="color:var(--blue)">Conversão</div><div class="card-v">66%</div><div class="card-d">visitas → matrículas (meta: 75%)</div></div>
+</div>
+<table style="margin-top:14px">
+<tr><th>Segmento</th><th>%</th><th>Perfil</th><th>Abordagem</th></tr>
+<tr><td><strong>Saúde</strong></td><td>32,6%</td><td>Médicos, dentistas, fisioterapeutas</td><td>Objetiva, foco em segurança e equipe multi</td></tr>
+<tr><td><strong>Empreendedores</strong></td><td>32,6%</td><td>Empresários, consultores, liberais</td><td>Inovação, método ESI, visão de futuro</td></tr>
+<tr><td><strong>Serviço Público</strong></td><td>19,6%</td><td>Funcionários públicos, militares</td><td>Estabilidade, transparência, processo</td></tr>
+<tr><td><strong>Outros</strong></td><td>15,2%</td><td>Engenheiros, advogados</td><td>Dados concretos, comparação racional</td></tr>
+</table>
+<p style="margin-top:14px;font-weight:700;">Critérios de Escolha:</p>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+<div style="display:flex;align-items:center;gap:10px"><div style="background:var(--blue);height:20px;border-radius:10px;width:50%"></div><div style="font-size:12px"><strong>50%</strong> Metodologia e qualidade pedagógica</div></div>
+<div style="display:flex;align-items:center;gap:10px"><div style="background:var(--green);height:20px;border-radius:10px;width:25%"></div><div style="font-size:12px"><strong>25%</strong> Estrutura e segurança</div></div>
+<div style="display:flex;align-items:center;gap:10px"><div style="background:var(--orange);height:20px;border-radius:10px;width:15%"></div><div style="font-size:12px"><strong>15%</strong> Comunicação e transparência</div></div>
+<div style="display:flex;align-items:center;gap:10px"><div style="background:var(--purple);height:20px;border-radius:10px;width:10%"></div><div style="font-size:12px"><strong>10%</strong> Localização e conveniência</div></div>
+</div>
+</div>
+
+<div class="section s-green">
+<div class="st"><span class="ic ic-p">👥</span> 3 Buyer Personas</div>
+<div class="persona">
+<div class="persona-card">
+<div class="persona-h" style="background:linear-gradient(135deg,#EC4899,#DB2777)"><div class="persona-name">Dra. Camila — Casal da Saúde</div><div class="persona-role">32,6% da base | Decisão rápida (1-2 meses)</div></div>
+<div class="persona-b">
+<div class="persona-item"><strong>Perfil:</strong> Médica, 32 anos. Marido médico/empresário. Renda R$30-50k</div>
+<div class="persona-item"><strong>Dor:</strong> "Quem vai cuidar do meu filho enquanto eu trabalho 12h?"</div>
+<div class="persona-item"><strong>Valoriza:</strong> Segurança, saúde, equipe multidisciplinar</div>
+<div class="persona-item"><strong>Gatilho:</strong> Enfermagem, nutricional, psicóloga na escola</div>
+<div class="persona-item"><strong>Frase-chave:</strong> "Aqui seu filho tem enfermeira, nutricionista e psicóloga todos os dias."</div>
+</div></div>
+<div class="persona-card">
+<div class="persona-h" style="background:linear-gradient(135deg,var(--blue),#3730A3)"><div class="persona-name">Fernando e Julia — Empreendedores</div><div class="persona-role">32,6% da base | Pesquisam muito (3-4 meses)</div></div>
+<div class="persona-b">
+<div class="persona-item"><strong>Perfil:</strong> Ambos empresários, 30-38 anos. Renda R$25-40k. Viajam</div>
+<div class="persona-item"><strong>Dor:</strong> "Quero que meu filho tenha as melhores oportunidades"</div>
+<div class="persona-item"><strong>Valoriza:</strong> Inovação, método diferenciado, resultados</div>
+<div class="persona-item"><strong>Gatilho:</strong> Método ESI, atividades únicas, proposta moderna</div>
+<div class="persona-item"><strong>Frase-chave:</strong> "Somos a única com Método ESI. Não ensinamos conteúdo, desenvolvemos o SER."</div>
+</div></div>
+<div class="persona-card">
+<div class="persona-h" style="background:linear-gradient(135deg,var(--green),#15803D)"><div class="persona-name">Ana Paula — Servidora Pública</div><div class="persona-role">19,6% da base | Cautelosa (4-6 meses)</div></div>
+<div class="persona-b">
+<div class="persona-item"><strong>Perfil:</strong> Servidora/jurídica, 28-35 anos. Renda R$15-25k. 1º filho</div>
+<div class="persona-item"><strong>Dor:</strong> "Tenho medo de deixar meu bebê pela primeira vez"</div>
+<div class="persona-item"><strong>Valoriza:</strong> Estabilidade, transparência, segurança</div>
+<div class="persona-item"><strong>Gatilho:</strong> Adaptação gradual, Agenda Edu, 4 entrevistas</div>
+<div class="persona-item"><strong>Frase-chave:</strong> "Antes de começar, fazemos 4 entrevistas para conhecer cada detalhe."</div>
+</div></div>
+</div>
+<p style="margin-top:14px;font-weight:700;">Anti-Personas — Quem NÃO é nosso cliente:</p>
+<div class="cg cg3" style="margin-top:8px">
+<div class="card" style="border-left:3px solid var(--red)"><strong>Pais conteudistas</strong><div class="card-d">Priorizam alfabetização formal precoce.</div></div>
+<div class="card" style="border-left:3px solid var(--red)"><strong>Foco exclusivo no preço</strong><div class="card-d">Escolhem por mensalidade mais barata.</div></div>
+<div class="card" style="border-left:3px solid var(--red)"><strong>Pais ausentes</strong><div class="card-d">Não acompanham vida escolar.</div></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CAP 3 — SWOT
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="swot">
+<div class="ch-tag">Capítulo 03</div>
+<div class="ch-title">Análise SWOT</div>
+<div class="ch-rule"></div>
+<div class="ch-desc">Baseada em pesquisa com 46 pais (NPS 67) + análise competitiva.</div>
+</div>
+
+<div class="section">
+<div class="swot">
+<div class="swot-box" style="background:#EDF8F1"><h4 style="color:#1B7A3D">💪 Forças</h4><div>• Método ESI exclusivo<br>• Equipe multidisciplinar completa<br>• Estrutura "casa da vó" com cajueiro<br>• Alimentação monitorada por nutricionista<br>• Onboarding com 4 entrevistas<br>• NPS 67 — base de pais promotores<br>• Agenda escolar diária elogiada<br>• 91,3% visitaram outras escolas e ESCOLHERAM</div></div>
+<div class="swot-box" style="background:#FEF3F3"><h4 style="color:#B83B3B">⚠️ Fraquezas</h4><div>• Comunicação institucional defensiva/ríspida<br>• Falta de transparência em mudanças internas<br>• Sem inglês no currículo<br>• Sem atividades complementares no contraturno<br>• Eventos percebidos como caros/"cobrança dupla"<br>• Políticas rígidas para inclusão (necessidades especiais)<br>• Comunicação nota 7,98 (mais baixa)<br>• Falta de clareza nos papéis dos executivos</div></div>
+<div class="swot-box" style="background:#EDF4FF"><h4 style="color:var(--blue)">🚀 Oportunidades</h4><div>• Inserir inglês lúdico na proposta<br>• Atividades extras no contraturno (67,4% dos pais fariam!)<br>• Programa de indicação gamificado (35 promotores)<br>• Parcerias com clínicas e empresas<br>• Eventos como estratégia de aquisição<br>• Modelo "escola completa" eleva valor percebido<br>• Retenção via contraturno (pais abertos)</div></div>
+<div class="swot-box" style="background:#FFF8EB"><h4 style="color:var(--orange)">⛔ Ameaças</h4><div>• Concorrentes com inglês/bilinguismo (IGAPÓ, La Salle)<br>• Insatisfação silenciosa crescendo → boatos<br>• Risco jurídico: legislação de inclusão<br>• Alta rotatividade de professores<br>• Rigidez em casos especiais<br>• Crise econômica impactando classe B<br>• Escolas com atividades extras no contraturno</div></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CAP 4 — JORNADA + SAZONALIDADE
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="jornada">
+<div class="ch-tag">Capítulo 04</div>
+<div class="ch-title">Jornada Emocional & Sazonalidade</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section s-orange">
+<div class="st"><span class="ic ic-o">🗺️</span> 6 Fases da Jornada Emocional</div>
+<table>
+<tr><th>#</th><th>Fase</th><th>Emoção</th><th>O que acontece</th><th>Nossa ação</th></tr>
+<tr><td>1</td><td><strong>Descoberta</strong></td><td><span class="b b-o">Preocupação</span></td><td>Criança 1-2 anos, mãe retornando ao trabalho</td><td>Ad institucional (AD 1) + conteúdo educativo</td></tr>
+<tr><td>2</td><td><strong>Interesse</strong></td><td><span class="b b-b">Curiosidade</span></td><td>Vê conteúdo ou recebe indicação → manda msg</td><td>Script 1 (&lt;3min) + qualificação</td></tr>
+<tr><td>3</td><td><strong>Consideração</strong></td><td><span class="b b-p">Esperança + Dúvida</span></td><td>Compara escolas, consulta cônjuge</td><td>Script 3 (valor) + Email 2 + Ad 2 (ESI)</td></tr>
+<tr><td>4</td><td><strong>Experiência</strong></td><td><span class="b b-g">Encantamento</span></td><td>Visita presencial — MAIOR impacto emocional</td><td>8 MCPs + degustação + cajueiro</td></tr>
+<tr><td>5</td><td><strong>Avaliação</strong></td><td><span class="b b-o">Razão vs. Emoção</span></td><td>Conversa com cônjuge, compara preços</td><td>Cadência pós-visita (7 touchpoints)</td></tr>
+<tr><td>6</td><td><strong>Decisão</strong></td><td><span class="b b-g">Segurança + Empolgação</span></td><td>"Vamos investir no melhor" → Matrícula</td><td>Script 12 (boas-vindas) + onboarding</td></tr>
+</table>
+</div>
+
+<div class="section s-orange">
+<div class="st"><span class="ic ic-o">📅</span> Sazonalidade Comercial</div>
+<table>
+<tr><th>Período</th><th>Fase</th><th>Estratégia</th><th>Intensidade</th></tr>
+<tr><td><strong>Jan-Fev</strong></td><td>Matrículas atrasadas</td><td>Escassez de vagas, urgência (Ad 8)</td><td><span class="b b-r">ALTA</span></td></tr>
+<tr><td><strong>Mar-Mai</strong></td><td>Volume estável</td><td>Nurturing, construção de valor (Ads 1-3)</td><td><span class="b b-o">MÉDIA</span></td></tr>
+<tr><td><strong>Jun-Jul</strong></td><td>Baixa temporada</td><td>Eventos, Open House, parcerias, reativação</td><td><span class="b b-b">BAIXA</span></td></tr>
+<tr><td><strong>Ago-Set</strong></td><td>Rematrícula ativa</td><td>NPS, reuniões individuais, rematrícula early bird</td><td><span class="b b-o">MÉDIA-ALTA</span></td></tr>
+<tr><td><strong>Out-Dez</strong></td><td>Alta temporada</td><td>Prospecção intensiva, campanhas, urgência (Ads 7-8)</td><td><span class="b b-r">MÁXIMA</span></td></tr>
+</table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CAP 5 — 8 MCPs
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="mcps">
+<div class="ch-tag">Capítulo 05</div>
+<div class="ch-title">8 MCPs — Momentos Cruciais de Persuasão</div>
+<div class="ch-rule"></div>
+<div class="ch-desc">Os 8 pontos exatos onde uma ação estratégica tem o maior impacto na decisão.</div>
+</div>
+
+<div class="section s-red">
+<div class="st"><span class="ic ic-r">⚡</span> Dominar os 8 MCPs separa vendedores medianos de excepcionais</div>
+
+<div class="mcp"><div class="mcp-badge">MCP 1</div><div class="mcp-title">Primeiro Contato (0-5 minutos)</div><div class="mcp-detail">Cada minuto de demora = +10% chance de perda. Após 30min, -80% conversão.</div><div class="mcp-ok">✅ Resposta imediata (&lt;3min), tom acolhedor, humano. Usar Script 1.</div><div class="mcp-err">❌ Mensagem automática genérica ou demorar +15min</div></div>
+
+<div class="mcp"><div class="mcp-badge">MCP 2</div><div class="mcp-title">Qualificação Emocional</div><div class="mcp-detail">Quando o lead revela POR QUE busca escola. As palavras que usa aqui são as que você repete no fechamento.</div><div class="mcp-ok">✅ Escutar ativamente. Anotar palavras-chave EXATAS no CRM. NÃO vender ainda. Usar Script 2.</div><div class="mcp-err">❌ Interromper para falar dos diferenciais</div></div>
+
+<div class="mcp"><div class="mcp-badge">MCP 3</div><div class="mcp-title">Convite para Visita</div><div class="mcp-detail">SEM VISITA, NÃO HÁ MATRÍCULA. Transição de interessado para engajado.</div><div class="mcp-ok">✅ Conectar diferenciais com dores. 2 opções de data. Insistir no casal. Usar Script 3.</div><div class="mcp-err">❌ Enviar tabela de preços antes da visita</div></div>
+
+<div class="mcp"><div class="mcp-badge">MCP 4</div><div class="mcp-title">Chegada na Escola (primeiros 90 segundos)</div><div class="mcp-detail">80% da decisão é emocional — o cérebro decide em segundos se gosta do lugar.</div><div class="mcp-ok">✅ Receber pelo nome. Ambiente limpo e acolhedor. Se criança: encaminhar para brincar.</div><div class="mcp-err">❌ Recepção fria, desorganizada. Não saber o nome da família.</div></div>
+
+<div class="mcp"><div class="mcp-badge">MCP 5</div><div class="mcp-title">Momento UAU do Tour (pico emocional)</div><div class="mcp-detail">Quando a família vê o espaço ao ar livre, o cajueiro, a casa da vó. "É aqui que meu filho vai ser feliz."</div><div class="mcp-ok">✅ Criar narrativa. "Imagine seu filho brincando aqui..." Permitir que a criança explore.</div><div class="mcp-err">❌ Passar correndo. Focar em dados técnicos.</div></div>
+
+<div class="mcp"><div class="mcp-badge">MCP 6</div><div class="mcp-title">Degustação (prova tangível)</div><div class="mcp-detail">"Se a comida é assim, imagina o resto." Gatilho de reciprocidade.</div><div class="mcp-ok">✅ Servir prato real do cardápio. Explicar acompanhamento nutricional.</div><div class="mcp-err">❌ Não oferecer degustação</div></div>
+
+<div class="mcp"><div class="mcp-badge">MCP 7</div><div class="mcp-title">Transição para Proposta (ancoragem de valor)</div><div class="mcp-detail">Se não construiu valor suficiente, QUALQUER preço será caro.</div><div class="mcp-ok">✅ Resumir tudo que foi visto. Listar TUDO incluso ANTES de mostrar números.</div><div class="mcp-err">❌ Pedir desculpas pelo preço. Apresentar sem construir valor.</div></div>
+
+<div class="mcp"><div class="mcp-badge">MCP 8</div><div class="mcp-title">Follow-up Pós-Visita (48h de ouro)</div><div class="mcp-detail">Entusiasmo esfria rápido. Após 72h entra no modo racional e encontra objeções.</div><div class="mcp-ok">✅ Mensagem personalizada referenciando momento ESPECÍFICO da visita. Usar Script 5.</div><div class="mcp-err">❌ Follow-up genérico. Esperar mais de 72h.</div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CAP 6 — 4 PIPELINES
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="pipelines">
+<div class="ch-tag">Capítulo 06</div>
+<div class="ch-title">4 Pipelines do CRM</div>
+<div class="ch-rule"></div>
+<div class="ch-desc">Arquitetura completa que cobre do primeiro contato à fidelização.</div>
+</div>
+
+<div class="section s-blue">
+<div class="st"><span class="ic ic-b">📊</span> Visão Geral dos Pipelines</div>
+<div class="cg cg4">
+<div class="card" style="border-top:3px solid var(--blue)"><div class="card-l" style="color:var(--blue)">Pipeline 1</div><div style="font-weight:700">Aquisição</div><div class="card-d">Lead → Visita | 6 fases | SDR</div></div>
+<div class="card" style="border-top:3px solid var(--green)"><div class="card-l" style="color:var(--green)">Pipeline 2</div><div style="font-weight:700">Matrícula</div><div class="card-d">Visita → Contrato | 6 fases | Closer</div></div>
+<div class="card" style="border-top:3px solid var(--purple)"><div class="card-l" style="color:var(--purple)">Pipeline 3</div><div style="font-weight:700">Retenção</div><div class="card-d">Ativo → Rematrícula | 6 fases | Coord</div></div>
+<div class="card" style="border-top:3px solid var(--orange)"><div class="card-l" style="color:var(--orange)">Pipeline 4</div><div style="font-weight:700">Reativação</div><div class="card-d">Frio → Nova Oportunidade | 5 fases | SDR</div></div>
+</div>
+</div>
+
+<div class="section s-blue">
+<div class="st"><span class="ic ic-b">📡</span> Pipeline 1 — Aquisição (6 fases)</div>
+<div class="funnel">
+<div class="funnel-s" style="background:#1A1A2E"><div class="funnel-n">1</div>Novo Lead<div class="funnel-m">SLA: &lt;3min | 40 leads/mês</div></div>
+<div class="funnel-s" style="background:#2D3A6E"><div class="funnel-n">2</div>Primeiro Contato<div class="funnel-m">SLA: 3min</div></div>
+<div class="funnel-s" style="background:#3B5998"><div class="funnel-n">3</div>Qualificação (SPIN)<div class="funnel-m">SLA: 24h | 60% qualificam</div></div>
+<div class="funnel-s" style="background:#4A75FF"><div class="funnel-n">4</div>Construção de Valor<div class="funnel-m">SLA: 48h</div></div>
+<div class="funnel-s" style="background:#6366F1"><div class="funnel-n">5</div>Visita Agendada<div class="funnel-m">70% agendam</div></div>
+<div class="funnel-s" style="background:#7C3AED"><div class="funnel-n">6</div>Visita Confirmada<div class="funnel-m">85% show rate → Pipeline 2</div></div>
+</div>
+</div>
+
+<div class="section s-green">
+<div class="st"><span class="ic ic-g">🏠</span> Pipeline 2 — Matrícula (6 fases)</div>
+<div class="funnel">
+<div class="funnel-s" style="background:#15803D"><div class="funnel-n">1</div>Visita Realizada<div class="funnel-m">D+0 | Registrar no CRM</div></div>
+<div class="funnel-s" style="background:#2D9F6F"><div class="funnel-n">2</div>Proposta Enviada<div class="funnel-m">D+0 a D+1</div></div>
+<div class="funnel-s" style="background:#4AAF8F"><div class="funnel-n">3</div>Negociação<div class="funnel-m">D+1 a D+30 | 7 touchpoints</div></div>
+<div class="funnel-s" style="background:#6BC5A0"><div class="funnel-n">4</div>Contrato (Autentique)<div class="funnel-m">75% conversão</div></div>
+<div class="funnel-s" style="background:var(--yellow);color:var(--ink)"><div class="funnel-n" style="background:rgba(0,0,0,.1)">5</div>Onboarding (4 entrevistas)<div class="funnel-m" style="color:var(--ink);opacity:.7">5 dias úteis</div></div>
+<div class="funnel-s" style="background:var(--blue-dp)"><div class="funnel-n">6</div>Aluno Ativo → Pipeline 3<div class="funnel-m">Automático</div></div>
+</div>
+</div>
+
+<div class="section s-purple">
+<div class="st"><span class="ic ic-p">💜</span> Pipeline 3 — Retenção (6 fases)</div>
+<div class="funnel">
+<div class="funnel-s" style="background:#5B21B6"><div class="funnel-n">1</div>Adaptação (30 dias)<div class="funnel-m">5 touchpoints</div></div>
+<div class="funnel-s" style="background:#6D28D9"><div class="funnel-n">2</div>Lua de Mel (60 dias)<div class="funnel-m">NPS 1ª coleta</div></div>
+<div class="funnel-s" style="background:#7C3AED"><div class="funnel-n">3</div>Engajamento (contínuo)<div class="funnel-m">Newsletter + Agenda Edu</div></div>
+<div class="funnel-s" style="background:#8B5CF6"><div class="funnel-n">4</div>Pré-Rematrícula (Set-Out)<div class="funnel-m">Pesquisa + Reunião individual</div></div>
+<div class="funnel-s" style="background:var(--yellow);color:var(--ink)"><div class="funnel-n" style="background:rgba(0,0,0,.1)">5</div>Rematrícula (Out-Dez)<div class="funnel-m" style="color:var(--ink);opacity:.7">Early Bird + Follow-up</div></div>
+<div class="funnel-s" style="background:var(--red)"><div class="funnel-n">6</div>Em Risco (qualquer momento)<div class="funnel-m">Alerta → Cadência de Resgate</div></div>
+</div>
+</div>
+
+<div class="section s-orange">
+<div class="st"><span class="ic ic-o">🔄</span> Pipeline 4 — Reativação (5 fases)</div>
+<div class="funnel">
+<div class="funnel-s" style="background:#92400E"><div class="funnel-n">1</div>Lead Frio<div class="funnel-m">30+ dias sem contato</div></div>
+<div class="funnel-s" style="background:#B45309"><div class="funnel-n">2</div>Reengajamento<div class="funnel-m">3 tentativas em 15 dias</div></div>
+<div class="funnel-s" style="background:#D97706"><div class="funnel-n">3</div>Requalificação<div class="funnel-m">Respondeu → descobrir o que mudou</div></div>
+<div class="funnel-s" style="background:#F59E0B"><div class="funnel-n">4</div>Reagendamento<div class="funnel-m">Nova visita → Pipeline 2</div></div>
+<div class="funnel-s" style="background:var(--ink)"><div class="funnel-n">5</div>Arquivo Morto<div class="funnel-m">Reativar 1x/ano (Out)</div></div>
+</div>
+</div>
+
+<div class="section">
+<div class="st"><span class="ic ic-b">👥</span> Mapa de Responsáveis</div>
+<table>
+<tr><th>Papel</th><th>Quem</th><th>Pipelines</th><th>Ações</th></tr>
+<tr><td><strong>SDR</strong></td><td>Roberta / Glenia</td><td>P1 + P4</td><td>1º contato, qualificação, agendamento, follow-up</td></tr>
+<tr><td><strong>Apresentador</strong></td><td>Annye / Marinalva</td><td>P2</td><td>Visita presencial, tour, degustação, proposta</td></tr>
+<tr><td><strong>Closer</strong></td><td>Amélia Matias</td><td>P2</td><td>Negociação, contrato Autentique, onboarding</td></tr>
+<tr><td><strong>CS / Retenção</strong></td><td>Coordenação Pedagógica</td><td>P3</td><td>NPS, comunicação proativa, resgate</td></tr>
+<tr><td><strong>Gestor</strong></td><td>Direção</td><td>Todos</td><td>Dashboard, rituais, coaching</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CAP 7 — LEAD SCORING
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="scoring">
+<div class="ch-tag">Capítulo 07</div>
+<div class="ch-title">Lead Scoring & Configuração CRM</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section s-blue">
+<div class="st"><span class="ic ic-b">🏷️</span> Lead Score (0-100 pontos)</div>
+<table>
+<tr><th>Critério</th><th>Pontos</th><th>Lógica</th></tr>
+<tr><td><strong>Renda familiar</strong></td><td>0-25</td><td>R$40k+=25 | R$20-40k=20 | R$15-20k=10 | &lt;R$15k=0</td></tr>
+<tr><td><strong>Profissão (ICP)</strong></td><td>0-20</td><td>Saúde/Empreendedor=20 | Serv.Público=15 | Outros=10</td></tr>
+<tr><td><strong>Idade criança</strong></td><td>0-15</td><td>1-2 anos=15 | 2-3=12 | 3-4=10 | 4-5=8</td></tr>
+<tr><td><strong>Localização</strong></td><td>0-10</td><td>Zona ICP (raio 10km)=10 | Secundária=5 | Fora=0</td></tr>
+<tr><td><strong>Canal origem</strong></td><td>0-10</td><td>Indicação=10 | Orgânico=8 | Google=7 | Ads=5</td></tr>
+<tr><td><strong>Engajamento</strong></td><td>0-10</td><td>Respondeu rápido=5 | Fez perguntas=3 | Mencionou cônjuge=2</td></tr>
+<tr><td><strong>Urgência</strong></td><td>0-10</td><td>"Próximo mês"=10 | "Este semestre"=7 | "Ano que vem"=3</td></tr>
+</table>
+<div class="cg cg3" style="margin-top:12px">
+<div class="card" style="border-top:3px solid var(--green)"><div class="card-l" style="color:var(--green)">HOT (80-100)</div><div class="card-d">Prioridade máxima. Agendar visita em 48h.</div></div>
+<div class="card" style="border-top:3px solid var(--orange)"><div class="card-l" style="color:var(--orange)">WARM (60-79)</div><div class="card-d">Construir valor antes de agendar.</div></div>
+<div class="card" style="border-top:3px solid var(--g300)"><div class="card-l" style="color:var(--g500)">COLD (0-59)</div><div class="card-d">Nutrir com conteúdo. Reavaliar em 30d.</div></div>
+</div>
+</div>
+
+<div class="section">
+<div class="st"><span class="ic ic-p">🏷️</span> Sistema de Tags</div>
+<table>
+<tr><th>Categoria</th><th>Tags</th></tr>
+<tr><td><strong>Origem</strong></td><td><code>Instagram</code> <code>WhatsApp</code> <code>Google</code> <code>Indicação</code> <code>Evento</code> <code>Meta Ads</code></td></tr>
+<tr><td><strong>Score</strong></td><td><code>HOT</code> <code>WARM</code> <code>COLD</code></td></tr>
+<tr><td><strong>Persona</strong></td><td><code>Casal Saúde</code> <code>Empreendedores</code> <code>Serv. Público</code></td></tr>
+<tr><td><strong>Período</strong></td><td><code>Manhã</code> <code>Parcial</code> <code>Integral</code></td></tr>
+<tr><td><strong>Segmento</strong></td><td><code>Berçário</code> <code>Infantil I</code> <code>Infantil II</code> <code>Infantil III</code></td></tr>
+<tr><td><strong>Status</strong></td><td><code>Aluno Ativo</code> <code>Rematriculado</code> <code>Em Risco</code> <code>Detrator</code> <code>Embaixador</code></td></tr>
+<tr><td><strong>Perda</strong></td><td><code>Perdido-Preço</code> <code>Perdido-Distância</code> <code>Perdido-Concorrência</code> <code>Perdido-Timing</code> <code>Perdido-SemResposta</code> <code>Perdido-NãoICP</code></td></tr>
+</table>
+</div>
+
+
+<div class="chapter" id="cad-aquisicao">
+<div class="ch-tag">Capítulos 08-15</div>
+<div class="ch-title">8 Cadências com Planos de Ação</div>
+<div class="ch-rule"></div>
+<div class="ch-desc">Cada cadência inclui: timeline visual com ADS + EMAILS marcados, scripts completos, vídeos a gravar, gatilhos mentais, automações CRM e KPIs.</div>
+</div>
+
+<div class="section s-blue" style="border-left-width:6px;">
+<div class="st"><span class="ic ic-b">⚡</span> Acessar Cadências Completas</div>
+<div style="background:linear-gradient(135deg,var(--ink),var(--blue-dp));border-radius:14px;padding:28px 32px;text-align:center;margin:10px 0;">
+<div style="font-family:'Lora',serif;font-size:20px;color:#fff;font-weight:600;margin-bottom:8px;">📋 Cadências, Scripts & Planos de Ação</div>
+<div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:16px;">22 scripts completos · 12 emails · 8 ads · 7 vídeos a gravar · Tudo por etapa do CRM</div>
+<a href="cadencias.html" style="display:inline-block;background:var(--yellow);color:var(--ink);padding:12px 32px;border-radius:100px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 4px 12px rgba(255,197,54,.3);">Abrir Cadências & Scripts →</a>
+</div>
+</div>
+
+<div class="section">
+<div class="st"><span class="ic ic-b">📋</span> Índice das 8 Cadências</div>
+<table>
+<tr><th>#</th><th>Cadência</th><th>Pipeline</th><th>Scripts</th><th>Emails</th><th>Ads</th><th>Duração</th></tr>
+<tr><td>1</td><td><strong>Aquisição</strong> (Lead → Visita)</td><td>P1</td><td>1, 1B, 2, 3, 4</td><td>E1, E2, E3</td><td>AD 1, 2, 3</td><td>5 dias</td></tr>
+<tr><td>2</td><td><strong>Sem Resposta</strong></td><td>P1</td><td>1B variantes</td><td>—</td><td>AD 1, 2</td><td>7 dias → P4</td></tr>
+<tr><td>3</td><td><strong>Pós-Visita → Fechamento</strong></td><td>P2</td><td>5-11</td><td>E4, E5, E6</td><td>AD 3, 4, 5</td><td>30 dias</td></tr>
+<tr><td>4</td><td><strong>Onboarding</strong></td><td>P2→P3</td><td>12-15</td><td>E7</td><td>AD 6</td><td>30 dias</td></tr>
+<tr><td>5</td><td><strong>Retenção & Rematrícula</strong></td><td>P3</td><td>16-19</td><td>E8, E9, E10</td><td>AD 6, 7</td><td>Anual</td></tr>
+<tr><td>6</td><td><strong>Resgate "Em Risco"</strong></td><td>P3</td><td>Ligação + Reunião</td><td>—</td><td>—</td><td>30 dias</td></tr>
+<tr><td>7</td><td><strong>Reativação (Win-back)</strong></td><td>P4</td><td>20-22</td><td>E11, E12</td><td>AD 8</td><td>15 dias</td></tr>
+<tr><td>8</td><td><strong>Indicação "Família que Indica"</strong></td><td>P3</td><td>15</td><td>—</td><td>AD 6</td><td>Trimestral</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     OBJEÇÕES
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="objecoes">
+<div class="ch-tag">Capítulo 16</div>
+<div class="ch-title">Inteligência em Objeções — Framework LACE</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section s-orange">
+<div class="st"><span class="ic ic-o">🛡️</span> Framework LACE</div>
+<div class="cg cg4">
+<div class="card" style="border-top:3px solid var(--blue)"><div class="card-l" style="color:var(--blue)">L — Listen</div><div class="card-d">Deixe falar. Entenda a objeção REAL. "Achei caro" = "não vi valor suficiente".</div></div>
+<div class="card" style="border-top:3px solid var(--green)"><div class="card-l" style="color:var(--green)">A — Acknowledge</div><div class="card-d">Valide ANTES de argumentar. NUNCA diga "mas..." imediatamente.</div></div>
+<div class="card" style="border-top:3px solid var(--orange)"><div class="card-l" style="color:var(--orange)">C — Contextualize</div><div class="card-d">Reframe com informação NOVA. Troque o ângulo.</div></div>
+<div class="card" style="border-top:3px solid var(--purple)"><div class="card-l" style="color:var(--purple)">E — Encaminhar</div><div class="card-d">Próximo passo CONCRETO. Nunca termine com "pense e me diga".</div></div>
+</div>
+
+<div class="obj"><div class="obj-q">"Achei caro / Acima do orçamento"</div><div class="obj-a"><strong>A:</strong> "Entendo. Investimento em educação precisa fazer sentido."<br><strong>C:</strong> "Quando soma natação (R$300/mês avulso), nutricional (R$200/consulta), psicologia (R$250/sessão) — tudo incluso. Em outras escolas: R$1.500+ a parte."<br><strong>E:</strong> "Posso enviar simulação comparativa?"</div></div>
+<div class="obj"><div class="obj-q">"Escola X é mais barata"</div><div class="obj-a"><strong>A:</strong> "É natural comparar, até recomendo."<br><strong>C:</strong> "Mas compare o que está incluso. Tem enfermeira? Nutricionista? Natação? 4 entrevistas onboarding? Método próprio?"<br><strong>E:</strong> "Quando comparar esses pontos, vamos conversar."</div></div>
+<div class="obj"><div class="obj-q">"Preciso pensar / Vou conversar com cônjuge"</div><div class="obj-a"><strong>A:</strong> "Claro! Decisão dessa merece reflexão."<br><strong>C:</strong> "Temos poucas vagas para a turma."<br><strong>E:</strong> "Posso te ligar [dia]? Se o cônjuge quiser, faço apresentação online."</div></div>
+<div class="obj"><div class="obj-q">"Ainda não é o momento / Ano que vem"</div><div class="obj-a"><strong>A:</strong> "Entendo, cada família tem seu tempo."<br><strong>C:</strong> "Quanto antes a socialização, mais suave a adaptação. Com 1-2 anos se adaptam em dias; com 3-4 pode levar semanas."<br><strong>E:</strong> "Que tal conhecer agora, sem compromisso?"</div></div>
+<div class="obj"><div class="obj-q">"Meu filho não se adapta fácil"</div><div class="obj-a"><strong>A:</strong> "Entendo perfeitamente."<br><strong>C:</strong> "Nossa adaptação é gradual com 4 profissionais. Antes de começar: entrevista com psicóloga, nutricionista, enfermeira e pedagoga."<br><strong>E:</strong> "Já tivemos crianças assim que em 2 semanas pediam pra vir no sábado!"</div></div>
+<div class="obj"><div class="obj-q">"Tenho babá / Minha mãe cuida"</div><div class="obj-a"><strong>A:</strong> "Que bom que têm essa rede de apoio!"<br><strong>C:</strong> "Escola oferece socialização, estimulação pedagógica e autonomia — complementar ao cuidado."<br><strong>E:</strong> "Muitos alunos vieram de babás e os pais dizem: deveria ter colocado antes."</div></div>
+<div class="obj" style="border-left-color:var(--red)"><div class="obj-q">SDR: Lead pergunta preço logo de cara</div><div class="obj-a"><strong>Resposta:</strong> "Claro, posso te passar! Mas antes, além do preço, qual é o outro fator mais importante pra vocês?"<br>→ Escutar → Anotar critérios → Construir valor → Depois informar<br><strong>Se perde interesse após preço = forte indicativo que NÃO é ICP.</strong></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     POLÍTICA COMERCIAL
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="comercial">
+<div class="ch-tag">Capítulo 17</div>
+<div class="ch-title">Política Comercial & Comissões</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section s-purple">
+<div class="st"><span class="ic ic-p">💰</span> Tabela de Preços</div>
+<table>
+<tr><th>Segmento</th><th>Idade</th><th>Meio Período</th><th>Parcial</th><th>Integral</th></tr>
+<tr><td><strong>Berçário</strong></td><td>1-2 anos</td><td>R$ 2.780</td><td>R$ 3.100</td><td>R$ 3.800 - 4.500</td></tr>
+<tr><td><strong>Infantil I</strong></td><td>2-3 anos</td><td>R$ 2.500</td><td>R$ 3.100</td><td>R$ 3.800 - 4.500</td></tr>
+<tr><td><strong>Infantil II</strong></td><td>3-4 anos</td><td>R$ 2.500</td><td>R$ 3.100</td><td>R$ 3.600</td></tr>
+<tr><td><strong>Infantil III</strong></td><td>4-5 anos</td><td>R$ 2.500</td><td>R$ 3.100</td><td>R$ 3.600</td></tr>
+</table>
+
+<p style="margin-top:14px;font-weight:700;">Descontos:</p>
+<div class="cg cg3" style="margin-top:8px">
+<div class="card"><div class="card-l" style="color:var(--green)">Matrícula Nova</div><div style="font-weight:700">30% desconto na 1ª parcela</div></div>
+<div class="card"><div class="card-l" style="color:var(--blue)">Irmãos</div><div style="font-weight:700">5% adicional para 2ª criança</div></div>
+<div class="card"><div class="card-l" style="color:var(--orange)">Pontualidade</div><div style="font-weight:700">5% no dia 01 de cada mês</div></div>
+<div class="card"><div class="card-l" style="color:var(--purple)">Antecipação Semestre</div><div style="font-weight:700">Até 12% de desconto</div></div>
+<div class="card"><div class="card-l" style="color:var(--red)">Antecipação Anual</div><div style="font-weight:700">Até 15% de desconto</div></div>
+<div class="card"><div class="card-l" style="color:var(--green)">Rematrícula</div><div style="font-weight:700">Até 20% (modelo 13 parcelas)</div></div>
+</div>
+
+<p style="margin-top:14px;font-weight:700;">5 Regras de Psicologia de Preços:</p>
+<div class="golden" style="margin-top:8px">
+<div class="gr"><div class="gr-n">1</div><div><div class="gr-t">NUNCA envie preço sem visita</div><div class="gr-d">Preço sem contexto = caro</div></div></div>
+<div class="gr"><div class="gr-n">2</div><div><div class="gr-t">SEMPRE valor ANTES do preço</div><div class="gr-d">Liste tudo incluso primeiro</div></div></div>
+<div class="gr"><div class="gr-n">3</div><div><div class="gr-t">Use ancoragem</div><div class="gr-d">"Natação R$300, nutri R$200, psico R$250 — tudo incluso"</div></div></div>
+<div class="gr"><div class="gr-n">4</div><div><div class="gr-t">Fale em INVESTIMENTO</div><div class="gr-d">Nunca em custo</div></div></div>
+<div class="gr"><div class="gr-n">5</div><div><div class="gr-t">Não dê desconto por impulso</div><div class="gr-d">Desvaloriza a escola</div></div></div>
+</div>
+</div>
+
+<div class="section s-purple">
+<div class="st"><span class="ic ic-p">💰</span> Estrutura de Comissões</div>
+<table>
+<tr><th>Segmento</th><th>SDR Passivo</th><th>SDR Ativo</th><th>Apresentador</th><th>Fechador</th><th>Indicação</th></tr>
+<tr><td><strong>Berçário</strong></td><td>R$20-49</td><td>R$52-99</td><td>R$300</td><td>R$300</td><td><strong>R$500</strong></td></tr>
+<tr><td><strong>Infantil (2-3)</strong></td><td>R$16-39</td><td>R$41-78</td><td>R$250</td><td>R$250</td><td><strong>R$400</strong></td></tr>
+<tr><td><strong>Infantil (3-4)</strong></td><td>R$13-31</td><td>R$32-61</td><td>R$200</td><td>R$200</td><td><strong>R$300</strong></td></tr>
+<tr><td><strong>Infantil (4-5)</strong></td><td>R$10-24</td><td>R$25-48</td><td>R$150</td><td>R$150</td><td><strong>R$200</strong></td></tr>
+</table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     KPIs
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="kpis">
+<div class="ch-tag">Capítulo 18</div>
+<div class="ch-title">KPIs & Metas Unificadas</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section s-blue">
+<div class="st"><span class="ic ic-b">📊</span> Dashboard Comercial — Metas 2026</div>
+<table>
+<tr><th>Pipeline</th><th>KPI</th><th>Atual</th><th>Meta</th><th>Freq.</th></tr>
+<tr><td rowspan="4"><strong>P1 Aquisição</strong></td><td>Leads novos/mês</td><td>25</td><td><strong>40</strong></td><td>Semanal</td></tr>
+<tr><td>Tempo 1º contato</td><td>&gt;5min</td><td><strong>&lt;3min</strong></td><td>Diário</td></tr>
+<tr><td>Taxa qualificação</td><td>50%</td><td><strong>60%</strong></td><td>Semanal</td></tr>
+<tr><td>Show rate visitas</td><td>75%</td><td><strong>85%</strong></td><td>Semanal</td></tr>
+<tr><td rowspan="3"><strong>P2 Matrícula</strong></td><td>Visitas/mês</td><td>12</td><td><strong>20</strong></td><td>Semanal</td></tr>
+<tr><td>Conversão visita→matrícula</td><td>66%</td><td><strong>75%</strong></td><td>Mensal</td></tr>
+<tr><td>Matrículas/mês</td><td>8</td><td><strong>14</strong></td><td>Semanal</td></tr>
+<tr><td rowspan="3"><strong>P3 Retenção</strong></td><td>NPS</td><td>67</td><td><strong>80</strong></td><td>Trimestral</td></tr>
+<tr><td>Rematrícula</td><td>80%</td><td><strong>90%</strong></td><td>Anual</td></tr>
+<tr><td>Inadimplência 90d+</td><td>4%</td><td><strong>&lt;2%</strong></td><td>Mensal</td></tr>
+<tr><td rowspan="2"><strong>P4 Reativação</strong></td><td>Taxa reengajamento</td><td>—</td><td><strong>15%</strong></td><td>Trimestral</td></tr>
+<tr><td>Conversão reativação</td><td>—</td><td><strong>20%</strong></td><td>Trimestral</td></tr>
+<tr><td rowspan="3"><strong>Financeiro</strong></td><td>Ticket médio</td><td>R$3.129</td><td><strong>R$3.300</strong></td><td>Mensal</td></tr>
+<tr><td>CAC</td><td>R$900</td><td><strong>R$750</strong></td><td>Mensal</td></tr>
+<tr><td>Receita incremental</td><td>—</td><td><strong>+R$475k/ano</strong></td><td>Mensal</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     RITUAIS
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="rituais">
+<div class="ch-tag">Capítulo 19</div>
+<div class="ch-title">Rituais de Gestão & Stack Comercial</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section">
+<div class="st"><span class="ic ic-g">📅</span> Rituais</div>
+<table>
+<tr><th>Ritual</th><th>Freq.</th><th>Duração</th><th>Quem</th><th>Agenda</th></tr>
+<tr><td><strong>Daily</strong></td><td>Diária 8h</td><td>5min</td><td>SDRs + Gestor</td><td>Ontem → Hoje → Bloqueios</td></tr>
+<tr><td><strong>Pipeline Review</strong></td><td>Seg 9h</td><td>30min</td><td>Time comercial</td><td>Funil → Conversão → Objeções → Ações</td></tr>
+<tr><td><strong>Deal Review</strong></td><td>Qua 14h</td><td>20min</td><td>SDR + Closer</td><td>Deals em negociação → Estratégia</td></tr>
+<tr><td><strong>Monthly</strong></td><td>1º dia útil</td><td>1h</td><td>Direção + Comercial</td><td>KPIs vs metas → Scorecard → Plano</td></tr>
+<tr><td><strong>NPS Review</strong></td><td>Trimestral</td><td>45min</td><td>Dir + Coord + Comercial</td><td>Detratores → Promotores → Indicação</td></tr>
+<tr><td><strong>War Room Rematrícula</strong></td><td>Semanal (Set-Dez)</td><td>30min</td><td>Dir + Comercial + Coord</td><td>Status por turma → Em risco → Ações</td></tr>
+</table>
+</div>
+
+<div class="section">
+<div class="st"><span class="ic ic-b">⚙️</span> Stack de Ferramentas</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span class="b b-b" style="font-size:12px;padding:6px 14px">⚙️ Kommo (CRM)</span>
+<span class="b b-g" style="font-size:12px;padding:6px 14px">💬 WhatsApp Business API</span>
+<span class="b b-p" style="font-size:12px;padding:6px 14px">📝 Autentique (Contratos)</span>
+<span class="b b-o" style="font-size:12px;padding:6px 14px">📱 Agenda Edu (Pais)</span>
+<span class="b" style="font-size:12px;padding:6px 14px;background:var(--g100)">🎓 Escola Web (Gestão)</span>
+<span class="b b-r" style="font-size:12px;padding:6px 14px">📧 Email Marketing (Kommo)</span>
+<span class="b" style="font-size:12px;padding:6px 14px;background:var(--pbg);color:var(--purple)">📡 Meta Ads Manager</span>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CONTEÚDO + VÍDEOS + ADS + EMAILS RESUMO
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="conteudo">
+<div class="ch-tag">Capítulo 20</div>
+<div class="ch-title">Banco de Conteúdo, Vídeos, Ads & Emails</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section">
+<div class="st"><span class="ic ic-r">🎬</span> 7 Vídeos a Gravar</div>
+<table>
+<tr><th>ID</th><th>Peça</th><th>Formato</th><th>Onde Usar</th><th>Urgência</th></tr>
+<tr><td><strong>VID-01</strong></td><td>Tour rápido escola</td><td>Reels 15s</td><td>Script 1B, Ad 1</td><td><span class="b b-r">AGORA</span></td></tr>
+<tr><td><strong>VID-02</strong></td><td>"Um dia na Vida Educar"</td><td>60s</td><td>Email 2, Script 3</td><td><span class="b b-r">AGORA</span></td></tr>
+<tr><td><strong>VID-03</strong></td><td>3 depoimentos de pais</td><td>30-60s cada</td><td>Script 6, Ad 3</td><td><span class="b b-r">AGORA</span></td></tr>
+<tr><td><strong>VID-04</strong></td><td>"Tudo incluso" animado</td><td>Stories 15s</td><td>Ad 5, Script 8</td><td><span class="b b-o">Sem 1</span></td></tr>
+<tr><td><strong>VID-05</strong></td><td>Psicóloga: socialização</td><td>Reels 60s</td><td>Script 10, Email 6</td><td><span class="b b-o">Sem 1</span></td></tr>
+<tr><td><strong>VID-06</strong></td><td>Melhores momentos mensal</td><td>Stories 30s</td><td>Newsletter</td><td><span class="b b-b">Recorrente</span></td></tr>
+<tr><td><strong>VID-07</strong></td><td>Novidade (reativação)</td><td>15-30s</td><td>Script 20, Email 11</td><td><span class="b b-b">Sazonal</span></td></tr>
+</table>
+</div>
+
+<div class="section">
+<div class="st"><span class="ic ic-p">📡</span> 8 Ads de Remarketing</div>
+<table>
+<tr><th>ID</th><th>Ad</th><th>Público CRM</th><th>Formato</th><th>Objetivo</th></tr>
+<tr><td><strong>AD 1</strong></td><td>Institucional</td><td>Leads novos + Lookalike</td><td>Carrossel/Reels</td><td>Tráfego→WhatsApp</td></tr>
+<tr><td><strong>AD 2</strong></td><td>Método ESI</td><td>Leads qualificados</td><td>Carrossel</td><td>Engajamento</td></tr>
+<tr><td><strong>AD 3</strong></td><td>Depoimentos pais</td><td>Todos exceto alunos</td><td>Vídeo 30-60s</td><td>Prova social</td></tr>
+<tr><td><strong>AD 4</strong></td><td>"Imagina seu filho aqui"</td><td>Visitaram, não fecharam</td><td>Imagem</td><td>Conversão</td></tr>
+<tr><td><strong>AD 5</strong></td><td>"Tudo incluso" comparativo</td><td>Visitaram, não fecharam</td><td>Carrossel</td><td>Conversão</td></tr>
+<tr><td><strong>AD 6</strong></td><td>"Família que Indica"</td><td>Alunos ativos</td><td>Stories/Feed</td><td>Indicação</td></tr>
+<tr><td><strong>AD 7</strong></td><td>Rematrícula Early Bird</td><td>Alunos ativos (Set-Dez)</td><td>Stories+Feed</td><td>Retenção</td></tr>
+<tr><td><strong>AD 8</strong></td><td>"Últimas vagas" FOMO</td><td>Leads frios (Out-Jan)</td><td>Stories</td><td>Win-back</td></tr>
+</table>
+</div>
+
+<div class="section">
+<div class="st"><span class="ic ic-r">📧</span> 12 Emails Automatizados</div>
+<table>
+<tr><th>ID</th><th>Email</th><th>Trigger CRM</th><th>Pipeline</th></tr>
+<tr><td><strong>E1</strong></td><td>Boas-vindas</td><td>Lead qualificado</td><td>P1</td></tr>
+<tr><td><strong>E2</strong></td><td>"Um dia na Vida Educar"</td><td>+48h sem agendar</td><td>P1</td></tr>
+<tr><td><strong>E3</strong></td><td>"Visita confirmada"</td><td>Visita agendada</td><td>P1</td></tr>
+<tr><td><strong>E4</strong></td><td>Resumo pós-visita + tabela</td><td>D+1 pós-visita</td><td>P2</td></tr>
+<tr><td><strong>E5</strong></td><td>Comparativo de valor</td><td>D+7 sem fechar</td><td>P2</td></tr>
+<tr><td><strong>E6</strong></td><td>FAQ — 5 dúvidas comuns</td><td>D+12 sem fechar</td><td>P2</td></tr>
+<tr><td><strong>E7</strong></td><td>Welcome Pack</td><td>Contrato assinado</td><td>P2→P3</td></tr>
+<tr><td><strong>E8-9</strong></td><td>Newsletter mensal</td><td>1º dia útil mês</td><td>P3</td></tr>
+<tr><td><strong>E10</strong></td><td>Rematrícula Early Bird</td><td>Outubro</td><td>P3</td></tr>
+<tr><td><strong>E11</strong></td><td>"Muita coisa mudou"</td><td>Lead frio + 60d</td><td>P4</td></tr>
+<tr><td><strong>E12</strong></td><td>"Últimas vagas"</td><td>Período matrículas</td><td>P4</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     IMPLANTAÇÃO
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="implantacao">
+<div class="ch-tag">Capítulo 21</div>
+<div class="ch-title">Cronograma de Implantação</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section s-yellow">
+<div class="st"><span class="ic ic-y">🗓️</span> 4 Sprints em 8 Semanas</div>
+<table>
+<tr><th>Sprint</th><th>Semanas</th><th>Entregas</th></tr>
+<tr><td><strong>1 — Setup</strong></td><td>1-2</td><td>4 pipelines + fases + campos + tags + importar base</td></tr>
+<tr><td><strong>2 — Automação</strong></td><td>3-4</td><td>23 automações + scoring + templates + integrações (Autentique, WhatsApp API)</td></tr>
+<tr><td><strong>3 — Treinamento</strong></td><td>5-6</td><td>SDRs (2x2h) + Closers (1x2h) + Coord (1x2h) + role-play + go-live assistido</td></tr>
+<tr><td><strong>4 — Otimização</strong></td><td>7-8</td><td>Dashboard KPIs + 1ª Pipeline Review + ajustes + documentação final</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     15 REGRAS DE OURO
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="chapter" id="regras">
+<div class="ch-tag">Capítulo 22</div>
+<div class="ch-title">As 15 Regras de Ouro</div>
+<div class="ch-rule"></div>
+</div>
+
+<div class="section s-yellow">
+<div class="golden">
+<div class="gr"><div class="gr-n">1</div><div><div class="gr-t">Responda em 3 minutos</div><div class="gr-d">Lead quente esfria em minutos.</div></div></div>
+<div class="gr"><div class="gr-n">2</div><div><div class="gr-t">Ouça 80%, fale 20%</div><div class="gr-d">Venda consultiva começa com perguntas.</div></div></div>
+<div class="gr"><div class="gr-n">3</div><div><div class="gr-t">Traga o casal</div><div class="gr-d">Decisão conjunta. SEMPRE insista.</div></div></div>
+<div class="gr"><div class="gr-n">4</div><div><div class="gr-t">Valor ANTES do preço</div><div class="gr-d">Nunca envie tabela sem apresentar a escola.</div></div></div>
+<div class="gr"><div class="gr-n">5</div><div><div class="gr-t">Use as palavras do cliente</div><div class="gr-d">Repita os pontos que ele valorizou.</div></div></div>
+<div class="gr"><div class="gr-n">6</div><div><div class="gr-t">Domine os 8 MCPs</div><div class="gr-d">Cada momento crucial é oportunidade.</div></div></div>
+<div class="gr"><div class="gr-n">7</div><div><div class="gr-t">Acolha, não pressione</div><div class="gr-d">Venda é compartilhar valor genuinamente.</div></div></div>
+<div class="gr"><div class="gr-n">8</div><div><div class="gr-t">Registre TUDO no CRM</div><div class="gr-d">Se não está no Kommo, não aconteceu.</div></div></div>
+<div class="gr"><div class="gr-n">9</div><div><div class="gr-t">Follow-up é obrigação</div><div class="gr-d">80% das vendas: entre 5º e 12º contato.</div></div></div>
+<div class="gr"><div class="gr-n">10</div><div><div class="gr-t">Cada colaborador é vendedor</div><div class="gr-d">Da portaria à diretoria.</div></div></div>
+<div class="gr"><div class="gr-n">11</div><div><div class="gr-t">Conheça suas personas</div><div class="gr-d">Adapte abordagem conforme perfil.</div></div></div>
+<div class="gr"><div class="gr-n">12</div><div><div class="gr-t">A visita é sagrada</div><div class="gr-d">Prepare-se meticulosamente.</div></div></div>
+<div class="gr"><div class="gr-n">13</div><div><div class="gr-t">Nunca fale mal do concorrente</div><div class="gr-d">Destaque SEUS diferenciais.</div></div></div>
+<div class="gr"><div class="gr-n">14</div><div><div class="gr-t">Aprenda com cada NÃO</div><div class="gr-d">Todo não é feedback.</div></div></div>
+<div class="gr"><div class="gr-n">15</div><div><div class="gr-t">Celebre cada matrícula</div><div class="gr-d">Uma família que confiou é uma vida transformada.</div></div></div>
+</div>
+
+<div style="background:var(--ink);color:#fff;border-radius:10px;padding:14px;margin-top:16px;text-align:center;font-weight:700;font-size:14px">
+Se não está no Kommo, não aconteceu! 💛
+</div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+<strong>VIDA EDUCAR</strong> — Playbook Master: Comercial, CRM, Marketing & Operações<br>
+Documento Único e Definitivo — Equipe Comercial, Marketing, CRM e Direção<br>
+Versão 1.0 | Março 2026 | <strong>Mind7</strong> — Desenvolvimento Humano nas 7 Saúdes
+</div>
+
+</body>
+</html>
